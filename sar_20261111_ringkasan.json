@@ -1,0 +1,39 @@
+{
+ "scene": "S1D_IW_GRDH_1SDV_20261111T214102_20261111T214127_005425_00A5AA_509C",
+ "waktu_utc": "2026-11-11T21:41Z",
+ "sumber_berkas": "data/raw/SAR_sentinel1/2026-11-11-00_00_2026-11-11-23_59_Sentinel-1_IW_VV_VH_VV_-_linear_gamma0.tiff",
+ "garis": {
+  "A": {
+   "panjang_km": 41,
+   "arah_penjalaran_deg": 114
+  },
+  "B": {
+   "panjang_km": 93,
+   "arah_penjalaran_deg": 137
+  },
+  "C": {
+   "panjang_km": 62,
+   "arah_penjalaran_deg": 151
+  }
+ },
+ "jarak_antarpaket_B_C_km": {
+  "median": 91.6,
+  "min": 89.7,
+  "maks": 102.5
+ },
+ "c_terukur_bila_M2_m_s": {
+  "median": 2.05,
+  "min": 2.01,
+  "maks": 2.29
+ },
+ "c_terukur_bila_K1_m_s": {
+  "median": 1.06
+ },
+ "jarak_A_B_km": {
+  "median": 30.8,
+  "min": 23.4,
+  "maks": 42.7
+ },
+ "metode": "VV linear -> dB; daratan (> -8 dB) dibuang; tapis lolos-tinggi (dikurangi rata-rata Gaussian\nsigma 40 piksel ~4 km) supaya pita terang paket menonjol; piksel > persentil 97 diambil dalam koridor\n6 km dari garis panduan yang ditandai secara visual (A, B, C); tiap puncak dicocokkan kurva polinomial\norde 2. Jarak antarpaket = median jarak terdekat titik-titik kurva C ke kurva B.\nKecepatan terukur = jarak / periode M2 (12,42 jam) atau K1 (23,93 jam).",
+ "catatan": "Garis A berjarak ~31 km dari B (terlalu dekat untuk paket M2 berurutan): kemungkinan paket baru terbentuk dekat sumber. Bulatan terang di ~119,78 BT; 3,37 LU adalah sel hujan, bukan gelombang internal. Sektor barat daya (arah anjungan) di luar sapuan citra ini."
+}

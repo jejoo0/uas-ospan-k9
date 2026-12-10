@@ -1,0 +1,16 @@
+{
+ "bounds_latlon": [
+  [
+   1.998333333333325,
+   118.0
+  ],
+  [
+   6.0,
+   121.00166666666667
+  ]
+ ],
+ "vmin_m": -5500,
+ "vmax_m": 0,
+ "colormap": "Blues_r",
+ "sumber": "BATNASnimpaGEBCO_OSPANteq.tif"
+}
