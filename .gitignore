@@ -1,0 +1,5 @@
+data/raw/
+tide_models/
+__pycache__/
+*.pyc
+.cache_libs/

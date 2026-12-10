@@ -1,0 +1,14 @@
+copernicusmarine>=2.0
+cdsapi>=0.7.4
+argopy
+pyTMD
+xarray
+netCDF4
+h5netcdf
+pandas
+numpy
+scipy
+requests
+gsw
+utide
+truststore

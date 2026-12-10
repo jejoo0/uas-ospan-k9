@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K9 Gelombang Internal Laut Sulawesi</title>
+<meta name="description" content="Kelompok 9 — gelombang internal dari Celah Sibutu dan arus kuat mendadak di anjungan lepas pantai Kalimantan Utara.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+:root{
+  --abyss:#0D2B3E; --abyss2:#143B52; --halo:#12536B; --thermo:#2A9DB0; --thermo-soft:#D6ECEF;
+  --sea:#E3EEF0; --shell:#F8FBFB; --line:#C9DADF; --ink:#13293A; --mute:#4F6676;
+  --buoy:#EE8A2E; --buoy-soft:#FCEBD9; --kelp:#3E8A55; --kelp-soft:#E1F0E4; --warn:#B4521C;
+  --rad:10px; --head:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 var(--body);font-variant-numeric:tabular-nums}
+a{color:var(--halo)}
+h1,h2,h3{font-family:var(--head);margin:0;color:var(--ink);letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+
+/* ---------- hero: laut berlapis dengan paket gelombang di termoklin ---------- */
+.hero{position:relative;background:linear-gradient(0deg,var(--abyss) 0,var(--abyss2) 38px,#196179 39px,#1F7188 100%);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:22px 20px 84px;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:end}
+.hero h1{color:#fff;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.08;max-width:22ch}
+.hero .lokasi{margin:10px 0 0;color:#CFE6EC;font-size:.98rem;max-width:56ch}
+.jawab{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--rad);padding:14px 16px;backdrop-filter:blur(2px)}
+.jawab div{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.jawab dt{min-width:78px;color:#9FD3DE;font-size:.86rem}
+.jawab dd{margin:0;font-weight:600}
+.jawab .tag{display:inline-block;background:var(--buoy);color:#1d1206;border-radius:6px;padding:1px 9px;font-weight:700}
+.laut{position:absolute;left:0;right:0;bottom:-6px;height:70px;z-index:1;pointer-events:none}
+.laut svg{width:200%;height:100%;animation:jalan 38s linear infinite}
+@keyframes jalan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.laut svg{animation:none}}
+
+.merek{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.merek .kiri{display:flex;gap:14px;align-items:flex-start}
+.merek .kode{font:700 2.4rem/0.95 var(--head);color:#fff;letter-spacing:-.02em}
+.merek .topik{color:#BFE0E8;font-size:1.05rem;line-height:1.3;max-width:16ch}
+.merek .kanan{color:#BFE0E8;text-align:right;font-size:.98rem;line-height:1.4}
+@media (max-width:700px){.merek{flex-direction:column}.merek .kanan{text-align:left}}
+nav .k9{flex:0 0 auto;align-self:center;font:700 1.05rem var(--head);color:#fff;padding:0 12px 0 4px;margin-right:4px;border-right:1px solid #2B5A70}
+/* ---------- tab ---------- */
+nav{position:sticky;top:0;z-index:1200;background:var(--abyss);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+nav .wrap{max-width:1240px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;color:#B7D2DA;font:600 .93rem var(--body);padding:13px 14px 11px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button span{color:#6FA6B6;margin-right:7px;font-family:var(--head)}
+nav button:hover{color:#fff}
+nav button.active{color:#fff;border-bottom-color:var(--buoy)}
+nav button.active span{color:var(--buoy)}
+
+main{max-width:1240px;margin:0 auto;padding:22px 20px 10px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.judul{display:flex;justify-content:center;gap:16px;margin:0 0 18px;text-align:center}
+.judul>div{max-width:78ch;margin:0 auto}
+.judul h2{font-size:1.55rem}
+.judul p{margin:6px auto 0;color:var(--mute);max-width:78ch;text-align:justify;text-align-last:center}
+
+.g{display:grid;gap:16px;margin-bottom:16px;align-items:stretch}
+.g2{grid-template-columns:1fr 1fr}.g32{grid-template-columns:3fr 2fr}.g31{grid-template-columns:3fr 1.15fr}.g23{grid-template-columns:2fr 3fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g2,.g32,.g31,.g23{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.kartu{background:var(--shell);border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;display:flex;flex-direction:column;min-width:0}
+.kartu h3{font-size:1.06rem;margin-bottom:2px}
+.kartu .hasil{color:var(--halo);font-weight:600;margin:0 0 10px;font-size:.95rem}
+.kartu .ket{color:var(--mute);font-size:.88rem;margin:8px 0 0}
+.kartu.gelap{background:var(--abyss);border-color:var(--abyss);color:#E8F3F5}
+.kartu.gelap h3{color:#fff}
+.chart{position:relative;height:290px;flex:1}
+.chart.tinggi{height:340px}
+
+/* angka kunci */
+.angka{background:var(--shell);border:1px solid var(--line);border-left:5px solid var(--thermo);border-radius:var(--rad);padding:14px 16px}
+.angka.oranye{border-left-color:var(--buoy)}
+.angka b{display:block;font:700 1.9rem/1.1 var(--head);color:var(--ink)}
+.angka b small{font:600 1rem var(--body);color:var(--mute);margin-left:4px}
+.angka span{display:block;color:var(--mute);font-size:.9rem;margin-top:4px}
+
+.prosa p{margin:0 0 10px;max-width:72ch}
+.rantai{list-style:none;margin:auto 0 0;padding:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:r}
+.rantai li{position:relative;background:var(--thermo-soft);border-radius:8px;padding:10px 10px 10px 12px;font-size:.88rem;counter-increment:r}
+.rantai li b{display:block;color:var(--halo);font-family:var(--head)}
+.rantai li b::before{content:counter(r) ". ";color:var(--buoy)}
+.rantai li:last-child{background:var(--buoy-soft)}
+@media (max-width:700px){.rantai{grid-template-columns:1fr 1fr}}
+.prosa p:last-child{margin-bottom:0}
+.prosa strong{color:var(--halo)}
+.num{font-weight:700;color:var(--halo);white-space:nowrap}
+
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--thermo-soft);color:var(--ink);font-weight:700}
+tbody tr:hover td{background:#EEF6F7}
+.tbl{overflow-x:auto}
+td.n,th.n{text-align:center}
+#t-manifest td:last-child{white-space:nowrap}
+.kosong{color:var(--mute);font-style:italic}
+
+/* peta */
+#peta-wrap{display:flex;min-width:0}
+#peta-map{flex:1;min-height:640px;border-radius:var(--rad);border:1px solid var(--line);background:#cfe0e6}
+.panel-sisi{display:flex;flex-direction:column;gap:14px}
+.panel-sisi .kartu{flex:0 0 auto}
+.lapisan{list-style:none;margin:0;padding:0;font-size:.9rem}
+.lapisan li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line)}
+.lapisan li:last-child{border:0}
+.sw{flex:0 0 18px;height:12px;border-radius:3px;margin-top:5px}
+.titik-btn{display:flex;justify-content:space-between;width:100%;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:0 0 6px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink);text-align:left}
+.titik-btn:hover{border-color:var(--thermo);background:#EEF6F7}
+.titik-btn small{color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--thermo)}
+.skala{height:10px;border-radius:5px;margin:6px 0 2px}
+.skala-lbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute)}
+.coord{background:rgba(255,255,255,.92);padding:2px 7px;border-radius:5px;font-size:12px}
+.lbl-puncak{background:rgba(13,43,62,.85);color:#fff;border:0;font-weight:700;padding:1px 6px;box-shadow:none}
+.lbl-puncak::before{display:none}
+
+/* uji klaim */
+.putusan{font:700 2rem/1.1 var(--head);color:var(--buoy);margin:10px 0}
+blockquote{margin:0;padding:12px 14px;border-left:4px solid var(--thermo);background:rgba(255,255,255,.07);font-style:italic}
+.bukti{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.bukti .ik{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.1rem var(--head)}
+.bukti .ik.ya{background:var(--kelp-soft);color:var(--kelp)}
+.bukti .ik.tidak{background:var(--buoy-soft);color:var(--warn)}
+.bukti p{margin:4px 0 8px}
+.btn{background:var(--halo);color:#fff;border:0;border-radius:7px;padding:6px 12px;font:600 .86rem var(--body);cursor:pointer;margin-right:6px}
+.btn.garis{background:none;color:var(--halo);border:1px solid var(--halo)}
+.btn:hover{filter:brightness(1.1)}
+
+/* kalkulator */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.form label{display:block;font-size:.86rem;color:var(--mute);margin-bottom:3px}
+.form input,.form select,select.pilih{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;color:var(--ink)}
+.keluaran{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.keluaran>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.keluaran>div>b{display:block;font:700 1.6rem var(--head);color:var(--halo)}
+.keluaran>div>span{font-size:.86rem;color:var(--mute)}
+.peringatan{margin-top:10px;color:var(--warn);font-weight:600}
+/* teks paragraf rata kiri-kanan */
+.prosa p,.kartu .ket,.kartu .hasil,.langkah li,.bukti p,.lokasi,#sar-ket,td.teks{text-align:justify;text-wrap:pretty;hyphens:auto}
+/* popup penjelasan di kotak hasil kalkulator */
+.rapat{align-self:start}
+.rapat .ket{text-align:left}
+#metode .daftar li{text-align:justify}
+.angka.berpop{position:relative;cursor:help}
+.angka.berpop:hover,.angka.berpop:focus{outline:none;box-shadow:0 0 0 2px var(--thermo)}
+.angka.berpop:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.angka .tanya,.keluaran .kotak .tanya{position:absolute;top:8px;right:10px;width:20px;height:20px;margin:0;border-radius:50%;background:var(--thermo-soft);color:var(--halo);font:700 .75rem/20px var(--body);text-align:center}
+.keluaran .kotak{position:relative;cursor:help;transition:border-color .15s}
+.keluaran .kotak:hover,.keluaran .kotak:focus{border-color:var(--thermo);outline:none}
+.keluaran .kotak:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.pop{position:absolute;left:-1px;top:calc(100% + 10px);width:330px;max-width:calc(100vw - 48px);z-index:50;background:var(--abyss);color:#EAF4F6;border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.55;text-align:justify;hyphens:auto;box-shadow:0 10px 28px rgba(5,25,38,.35);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.pop::after{content:"";position:absolute;left:28px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--abyss)}
+.keluaran .kotak:nth-child(even) .pop{left:auto;right:-1px}
+.keluaran .kotak:nth-child(even) .pop::after{left:auto;right:28px}
+.keluaran .kotak:nth-child(n+3) .pop{top:auto;bottom:calc(100% + 10px)}
+.keluaran .kotak:nth-child(n+3) .pop::after{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--abyss)}
+.pop strong{display:block;color:#fff;font:700 .95rem var(--head);margin-bottom:4px}
+.pop em{font-style:normal;color:#FFD27A;font-weight:600}
+.keluaran .kotak:hover .pop,.keluaran .kotak:focus .pop,.berpop:hover .pop,.berpop:focus .pop{opacity:1;visibility:visible;transform:none}
+.angka .pop{width:330px}
+.angka:nth-child(n+3) .pop{left:auto;right:-1px}
+.angka:nth-child(n+3) .pop::after{left:auto;right:28px}
+@media (max-width:900px){.angka:nth-child(odd) .pop{left:-1px;right:auto}.angka:nth-child(odd) .pop::after{left:28px;right:auto}.angka:nth-child(even) .pop{left:auto;right:-1px}.angka:nth-child(even) .pop::after{left:auto;right:28px}}
+.angka .pop strong{font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.pop{transition:none}}
+
+.langkah{margin:0;padding-left:20px}
+.langkah li{margin:0 0 8px}
+.daftar{margin:0;padding-left:18px}
+.daftar li{margin:0 0 7px}
+code{background:#E5EFF1;padding:1px 5px;border-radius:4px;font-size:.86em}
+.panel-nav{display:flex;justify-content:space-between;margin:6px 0 10px}
+.panel-nav button{background:var(--shell);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 .9rem var(--body);color:var(--halo);cursor:pointer}
+.panel-nav button:hover{border-color:var(--halo)}
+footer{background:var(--abyss);color:#A9C6CF;font-size:.86rem;margin-top:20px}
+footer .wrap{max-width:1240px;margin:0 auto;padding:16px 20px}
+.leaflet-popup-content{font:14px/1.45 var(--body)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="merek">
+    <div class="kiri"><div class="kode">K9</div><div class="topik">Gelombang internal Laut Sulawesi</div></div>
+    <div class="kanan">UAS Oseanografi Pantai<br>FITB ITB, Kelompok 9</div>
+  </div>
+  <div class="laut" aria-hidden="true">
+    <svg viewBox="0 0 2400 70" preserveAspectRatio="none">
+      <path d="M0 26 H300 C318 26 322 58 340 58 C358 58 362 26 380 26 C392 26 396 50 410 50 C424 50 428 26 440 26 C450 26 453 42 464 42 C475 42 478 26 488 26 H1500 C1518 26 1522 58 1540 58 C1558 58 1562 26 1580 26 C1592 26 1596 50 1610 50 C1624 50 1628 26 1640 26 C1650 26 1653 42 1664 42 C1675 42 1678 26 1688 26 H2400" fill="none" stroke="#7FD0DF" stroke-width="2.5"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1>Arus kuat mendadak tanpa angin di Laut Sulawesi</h1>
+      <p class="lokasi">Dari Celah Sibutu sampai lepas pantai Kalimantan Utara. Pekerja anjungan migas sering merasakan arus kuat selama 10–30 menit, padahal angin tenang dan ombak kecil. Dashboard ini menjelaskan penyebabnya.</p>
+    </div>
+    <dl class="jawab" id="jawab">
+      <div><dt>Penyebab</dt><dd>Gelombang internal dari Celah Sibutu</dd></div>
+      <div><dt>Datang</dt><dd id="j-datang">kira-kira tiap 12 jam, paling kuat saat bulan baru dan purnama</dd></div>
+      <div><dt>Klaim</dt><dd><span class="tag">Benar sebagian</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav aria-label="Panel dashboard"><div class="wrap">
+  <span class="k9" aria-hidden="true">K9</span>
+  <button data-tab="ringkasan"><span>1</span>Ringkasan</button>
+  <button data-tab="peta"><span>2</span>Peta Interaktif</button>
+  <button data-tab="stasiun"><span>3</span>Deret Waktu Arus</button>
+  <button data-tab="hitungan"><span>4</span>Perhitungan</button>
+  <button data-tab="prediksi"><span>5</span>Prediksi vs Hasil</button>
+  <button data-tab="klaim"><span>6</span>Uji Klaim</button>
+  <button data-tab="kalkulator"><span>7</span>Bagaimana Jika</button>
+  <button data-tab="skenario"><span>8</span>Skenario H8</button>
+  <button data-tab="metode"><span>9</span>Metode dan Data</button>
+</div></nav>
+
+<main>
+
+<!-- 1 RINGKASAN -->
+<section id="ringkasan" class="tab-panel">
+  <div class="judul"><div><h2>Ringkasan untuk Operator Anjungan</h2><p>Arus kuat yang tiba-tiba muncul di anjungan ternyata dibawa gelombang raksasa yang berjalan di dalam laut. Berikut asal-usulnya, kapan ia datang, dan seberapa kuat arusnya.</p></div></div>
+  <div class="g g4" id="angka-kunci"></div>
+  <div class="g g32">
+    <div class="kartu"><h3>Apa yang terjadi di anjungan</h3><div class="prosa" id="ringkasan-teks" style="margin-top:8px">Memuat data…</div><ol class="rantai" id="rantai"></ol></div>
+    <div class="panel-sisi">
+      <div class="kartu gelap"><h3>Jadwal kedatangan gelombang internal</h3><p class="ket" style="color:#B7D2DA;margin-top:2px">Contoh di sekitar kejadian 11 Nov 2026: perkiraan jam tiba di anjungan (WITA), dihitung dari jam arus pasang-surut terkuat di Celah Sibutu.</p><div class="tbl" id="t-waspada"></div></div>
+      <div class="kartu"><h3>Yang disarankan</h3><ul class="daftar" style="margin-top:8px" id="saran"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PETA -->
+<section id="peta" class="tab-panel">
+  <div class="judul"><div><h2>Peta Interaktif</h2><p>Dari luar angkasa, gelombang internal tampak sebagai garis-garis terang dan gelap di permukaan laut. Peta ini memperlihatkan di mana garis-garis itu terekam satelit, seberapa dalam lautnya, dan letak anjungan terhadap sumber gelombang di Celah Sibutu.</p></div></div>
+  <div class="g g31">
+    <div id="peta-wrap"><div id="peta-map"></div></div>
+    <div class="panel-sisi">
+      <div class="kartu"><h3>Foto satelit radar Sentinel-1</h3>
+        <label for="sar-tgl" class="ket" style="display:block;margin:2px 0 6px">Hanya tanggal yang memperlihatkan gelombang internal (sekitar pukul 05.40 WITA)</label>
+        <select id="sar-tgl" class="pilih"></select>
+        <p class="ket" id="sar-ket" style="margin:6px 0 0"></p>
+      </div>
+      <div class="kartu"><h3>Naik-turunnya air laut per bulan</h3>
+        <p class="ket" style="margin:2px 0 8px">Angin musiman bisa mengangkat air dari bawah (biru) atau mendorongnya turun (merah). Geser untuk ganti bulan (rata-rata 2011–2020).</p>
+        <input type="range" id="bulan" min="1" max="12" value="11" aria-label="Bulan">
+        <p style="margin:8px 0 0"><b id="bulan-lbl">Nov</b>: rata-rata wilayah <span class="num" id="bulan-we">–</span> m/hari</p>
+        <div class="skala" style="background:linear-gradient(90deg,#E4573D,#fff,#3C8CE0)"></div>
+        <div class="skala-lbl"><span>−0,6 turun</span><span>0</span><span>+0,6 naik</span></div>
+      </div>
+      <div class="kartu"><h3>Lapisan</h3>
+        <ul class="lapisan" style="margin-top:6px">
+          <li><span class="sw" style="background:linear-gradient(90deg,#08306b,#4292c6,#deebf7)"></span><span>Kedalaman laut 0–5.500 m (BATNAS + GEBCO 2026); makin biru tua makin dalam</span></li>
+          <li><span class="sw" style="background:#9aa"></span><span>Foto satelit radar Sentinel-1 pada tanggal yang dipilih</span></li>
+          <li><span class="sw" style="background:linear-gradient(90deg,#F5B800,#1FB6FF,#FF5A5A)"></span><span>Garis gelombang internal A, B, C (putus-putus = cukup yakin)</span></li>
+          <li><span class="sw" style="background:none;border:2px dashed var(--ink)"></span><span>Wilayah studi kelompok 9</span></li>
+        </ul>
+      </div>
+      <div class="kartu"><h3>Langsung ke lokasi</h3><div id="daftar-titik" style="margin-top:8px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 DERET WAKTU -->
+<section id="stasiun" class="tab-panel">
+  <div class="judul"><div><h2>Arus Pasang-Surut di Titik Pengamatan</h2><p>Arus pasang-surut sangat kuat di Celah Sibutu, tetapi hampir tidak terasa di anjungan. Grafik-grafik ini membuktikannya dengan data arus per jam selama tiga bulan (model laut CMEMS, Januari–Maret 2024) di empat titik pengamatan.</p></div>
+    <div style="min-width:260px"><label for="titik" class="ket" style="display:block;margin:0 0 4px">Titik</label><select id="titik" class="pilih"></select></div></div>
+  <div class="g"><div class="kartu"><h3>Arus arah utara–selatan selama 14 hari</h3><p class="hasil" id="deret-hasil"></p><div class="chart tinggi"><canvas id="c-deret"></canvas></div></div></div>
+  <div class="g g2">
+    <div class="kartu"><h3>Irama arus (spektrum)</h3><p class="hasil">Ada dua puncak: irama sekali sehari (0,042) dan dua kali sehari (0,081). Pasang-surut di sini campuran keduanya.</p><div class="chart"><canvas id="c-spek"></canvas></div></div>
+    <div class="kartu"><h3>Seberapa mirip arus di Sibutu dan di lerengnya (lag-korelasi)</h3><p class="hasil" id="lag-hasil"></p><div class="chart"><canvas id="c-lag"></canvas></div></div>
+  </div>
+  <div class="g"><div class="kartu"><h3>Kekuatan tiap komponen pasang-surut (cm/s)</h3><p class="hasil">Arus pasang-surut hanya kuat di Celah Sibutu. Di tengah laut dan di anjungan nyaris nol.</p><div class="tbl" id="t-konst"></div></div></div>
+</section>
+
+<!-- 4 HITUNGAN -->
+<section id="hitungan" class="tab-panel">
+  <div class="judul"><div><h2>Perhitungan Gelombang Internal</h2><p>Bagaimana gelombang internal lahir, seberapa cepat ia berjalan, dan sekuat apa arus yang dibawanya. Setiap jawaban dihitung dari data laut di lokasi kami (H1–H5).</p></div></div>
+  <div class="g g2">
+    <div class="kartu"><h3>H1 · Seberapa berlapis air lautnya</h3><p class="hasil" id="h1-hasil"></p><div class="chart"><canvas id="c-n2"></canvas></div></div>
+    <div class="kartu"><h3>H1–H2 · Kecepatan gelombang: teori vs foto satelit</h3><p class="hasil" id="h2-hasil"></p><div class="chart"><canvas id="c-cbar"></canvas></div></div>
+  </div>
+  <div class="g g2">
+    <div class="kartu"><h3>H3 · Seberapa curam dasar laut di Celah Sibutu</h3><p class="hasil" id="h3-hasil"></p><div class="chart"><canvas id="c-pen"></canvas></div><p class="ket" id="h3-teks"></p></div>
+    <div class="kartu"><h3>H4 · Batas air hangat dan pengaruh angin musiman</h3><p class="hasil" id="h4-hasil"></p><div class="chart"><canvas id="c-term"></canvas></div><p class="ket">Batang biru = air terangkat dari bawah (upwelling), merah = air terdorong turun. Rata-rata wilayah studi.</p></div>
+  </div>
+  <div class="g g2">
+    <div class="kartu"><h3>H5 · Seberapa kuat arus saat gelombang internal lewat</h3><p class="hasil" id="h5-hasil"></p><div class="tbl" id="t-orb"></div><p class="ket" id="h5-teks"></p></div>
+    <div class="kartu"><h3>Kapan gelombang internal lahir di Celah Sibutu</h3><p class="hasil" id="fase-hasil"></p><div class="tbl" id="t-fase"></div><p class="ket" id="fase-teks"></p></div>
+  </div>
+</section>
+
+<!-- 5 PREDIKSI -->
+<section id="prediksi" class="tab-panel">
+  <div class="judul"><div><h2>Prediksi H3 vs Hasil</h2><p>Tebakan awal kami di proposal H3, dibandingkan dengan hasil dari data.</p></div></div>
+  <div class="g g31">
+    <div class="kartu"><div class="tbl" id="t-pred"></div></div>
+    <div class="kartu rapat"><h3>Cara membaca</h3><ul class="daftar" style="margin-top:8px">
+      <li><b>Tebakan H3</b>: angka dari proposal kami, dihitung dari teori dan angka umum di buku, sebelum melihat data.</li>
+      <li><b>Hasil data</b>: angka dari tab Perhitungan.</li>
+      <li><b>Selisih</b> = hasil data dikurangi tebakan.</li>
+      <li>Sumber tebakan: <code>data/derived/prediksi_h3.json</code>.</li></ul><p class="ket" style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line)"><b>Kesimpulannya:</b> rumus-rumusnya terbukti cocok, tetapi gambaran awal kami tentang lapisan air terlalu sederhana. Satu-satunya selisih besar, arus pasang-surut di anjungan, justru menguatkan jawaban di tab Uji Klaim.</p></div>
+  </div>
+</section>
+
+<!-- 6 UJI KLAIM -->
+<section id="klaim" class="tab-panel">
+  <div class="judul"><div><h2>Uji Klaim</h2><p>Ada anggapan bahwa arus kuat itu hanyalah arus pasang-surut biasa yang luput dari tabel. Data kami menunjukkan anggapan ini hanya benar sebagian.</p></div></div>
+  <div class="g g23">
+    <div class="kartu gelap rapat">
+      <h3>Pernyataan yang diuji</h3>
+      <blockquote style="margin-top:10px">“Arus kuat mendadak itu adalah arus pasut biasa yang tidak tercatat di tabel pasut.”</blockquote>
+      <div class="putusan">Benar sebagian</div>
+      <p style="margin:0;color:#D7E9ED;text-align:justify">Pasang-surut memang pemicunya: arus pasang-surut yang kuat di Celah Sibutu melahirkan gelombang internal. Tetapi arus kuat yang terasa di anjungan berasal dari gelombang internal itu, bukan dari arus pasang-surut biasa, sehingga tidak muncul di tabel pasang-surut.</p>
+    </div>
+    <div class="panel-sisi" id="bukti"></div>
+  </div>
+</section>
+
+<!-- 7 KALKULATOR -->
+<section id="kalkulator" class="tab-panel">
+  <div class="judul"><div><h2>Kalkulator “Bagaimana Jika”</h2><p>Kondisi laut berubah mengikuti musim: lapisan air hangat bisa menebal atau menipis. Coba ubah angkanya dan lihat bagaimana kecepatan, jam tiba, dan kuat arus gelombang internal ikut berubah. Angka awalnya diambil dari data lokasi kami.</p></div></div>
+  <div class="g g2">
+    <div class="kartu"><h3>Angka yang bisa diubah</h3>
+      <div class="form" style="margin-top:10px">
+        <div><label for="k-h1">Tebal lapisan air hangat di atas, h₁ (m)</label><input type="number" id="k-h1" step="5"></div>
+        <div><label for="k-g">Beda berat air atas dan bawah, g′ (m/s²)</label><input type="number" id="k-g" step="0.001"></div>
+        <div><label for="k-H">Kedalaman laut, H (m)</label><input type="number" id="k-H" step="50"></div>
+        <div><label for="k-eta">Tinggi gelombang internal, η (m)</label><input type="number" id="k-eta" step="5"></div>
+        <div><label for="k-d">Jarak Sibutu ke anjungan (km)</label><input type="number" id="k-d" step="5"></div>
+        <div><label for="k-mode">Kecepatan yang dipakai</label><select id="k-mode"><option value="teori">Hitungan rumus</option><option value="sar">Hasil foto satelit</option></select></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="k-dangkal">Coba: lapisan hangat 30 m lebih tipis</button><button class="btn garis" id="k-reset">Kembali ke angka data</button></div>
+    </div>
+    <div class="kartu"><h3>Hasil</h3><p class="ket" style="margin:2px 0 0">Arahkan kursor (atau ketuk) ke tiap kotak untuk melihat artinya.</p><div class="keluaran" id="k-out" style="margin-top:10px"></div><div id="k-warn"></div></div>
+  </div>
+</section>
+
+<!-- 8 SKENARIO -->
+<section id="skenario" class="tab-panel">
+  <div class="judul"><div><h2>Skenario Tambahan H8</h2><p>Satu skenario baru dari dosen, dijawab dengan kerangka yang sama.</p></div></div>
+  <div class="g" id="skenario-isi">
+    <div class="kartu"><p style="margin:0">Skenario tambahan dari dosen diberikan pada H8. Kami akan menjawabnya dengan kalkulator “Bagaimana Jika” dan data yang sama seperti di tab lain, lalu jawabannya tampil di halaman ini.</p></div>
+  </div>
+</section>
+
+<!-- 9 METODE -->
+<section id="metode" class="tab-panel">
+  <div class="judul"><div><h2>Metode dan Data</h2><p>Data yang kami pakai, langkah pengolahannya, dan batas-batas hasilnya. Semua kodenya bisa dibuka di repositori GitHub kelompok kami.</p></div></div>
+  <div class="g g2">
+    <div class="kartu"><h3>Langkah kerja</h3><ol class="langkah" style="margin-top:8px">
+      <li>Mengunduh data laut, angin, dasar laut, dan foto satelit dengan script <code>01–07</code>. Semua sumber dicatat di <code>data_manifest.csv</code>.</li>
+      <li>H2: menandai garis gelombang internal di foto satelit Sentinel-1 (<code>08</code>, <code>08b</code>), lalu membagi jarak antar gelombang dengan lama satu siklus pasang-surut (12,4 jam).</li>
+      <li>H1: menghitung seberapa berlapis air laut dari data suhu dan kadar garam (model GLORYS dan pelampung Argo), lalu menghitung kecepatan gelombang internal menurut teori.</li>
+      <li>H3: membandingkan kecuraman dasar laut (BATNAS + GEBCO 2026) dengan “jalur” gelombang pasang-surut di dalam laut.</li>
+      <li>H4: mencari kedalaman batas air hangat tiap bulan dan menghitung naik-turunnya air akibat angin (ERA5).</li>
+      <li>H5: memperkirakan kuat arus saat gelombang internal lewat, untuk tinggi gelombang 20–80 m.</li>
+      <li>Menghitung jam lahir tiap gelombang internal di Celah Sibutu dan perkiraan jam tibanya di anjungan.</li>
+    </ol></div>
+    <div class="kartu"><h3>Keterbatasan</h3><ul class="daftar" style="margin-top:8px">
+      <li>Teori lengkap memberi kecepatan ±2,8 m/s, lebih cepat dari yang terlihat di satelit (±2,05 m/s). Rumus dua lapis (±1,8 m/s) lebih mendekati.</li>
+      <li>Arus pasang-surut berasal dari model komputer global, bukan alat ukur di lapangan.</li>
+      <li>Foto 11 Nov hanya merekam gelombang yang bergerak ke tenggara. Arah ke anjungan (barat daya) di luar jangkauan foto, jadi jam tibanya adalah perkiraan.</li>
+      <li>Data pelampung Argo kosong pada beberapa tahun (2011, 2020, 2022–2024).</li>
+      <li>Hitungan naik-turun air memakai angin rata-rata bulanan, jadi hasilnya kasar.</li>
+      <li>Tinggi gelombang internal tidak diukur langsung, jadi kuat arusnya masih perkiraan.</li>
+    </ul></div>
+  </div>
+  <div class="g"><div class="kartu"><h3>Sumber data</h3><p class="hasil">Diambil dari <code>data_manifest.csv</code></p><div class="tbl" id="t-manifest"></div></div></div>
+  <div class="g g2">
+    <div class="kartu"><h3>Repositori</h3><p id="repo" style="margin:6px 0 10px"></p>
+      <table><tbody>
+        <tr><td><code>01–07_*.py</code></td><td>mengunduh data dan mencatat sumbernya</td></tr>
+        <tr><td><code>08_olah_sar.py</code>, <code>08b_…</code></td><td>menandai garis gelombang internal di foto satelit (H2)</td></tr><tr><td><code>09_overlay_sar.py</code></td><td>menyiapkan foto satelit untuk peta</td></tr>
+        <tr><td><code>10_olah_hitungan.py</code></td><td>hitungan H1, H3–H5, jam lahir dan jam tiba, angin</td></tr>
+        <tr><td><code>data/derived/</code></td><td>semua angka yang dibaca dashboard</td></tr>
+        <tr><td><a href="laporan/ringkasan_teknis_kelompok9.pdf">Ringkasan teknis (PDF)</a></td><td>rumus, data, hasil, dan keterbatasan</td></tr>
+        <tr><td><a href="laporan/hasil_hitungan_kelompok9.xlsx">Tabel hasil (XLSX)</a></td><td>semua hasil hitungan dalam satu file</td></tr>
+      </tbody></table></div>
+    <div class="kartu"><h3>Pembagian kerja</h3><div id="kerja" style="margin-top:6px"><p class="kosong">Memuat…</p></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">K9 · Gelombang Internal Laut Sulawesi · UAS Oseanografi Pantai, FITB ITB 2026. Peta dasar © OpenStreetMap contributors; citra Copernicus Sentinel-1.</div></footer>
+
+<script>
+const D='data/derived/';
+const BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=(x,n=2)=>(x===null||x===undefined||isNaN(x))?'–':Number(x).toLocaleString('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n});
+const getJ=p=>fetch(D+p).then(r=>r.ok?r.json():null).catch(()=>null);
+const getC=p=>fetch(p.startsWith('data_')?p:D+p).then(r=>r.ok?r.text():null).then(t=>t?Papa.parse(t,{header:true,dynamicTyping:true,skipEmptyLines:true}).data:null).catch(()=>null);
+const NAMA={sill_sibutu:'Celah Sibutu (sumber)',lereng_selatan_sibutu:'Lereng selatan Sibutu',tengah_laut_sulawesi:'Tengah Laut Sulawesi',anjungan_kaltara:'Anjungan lepas pantai Kaltara'};
+const TITIK={sill_sibutu:[119.60,4.85],lereng_selatan_sibutu:[119.48,4.51],tengah_laut_sulawesi:[119.50,3.80],anjungan_kaltara:[118.25,3.60]};
+const K={abyss:'#0D2B3E',halo:'#12536B',thermo:'#2A9DB0',buoy:'#EE8A2E',kelp:'#3E8A55',ink:'#13293A',mute:'#4F6676',soft:'#8EC5CF',grid:'#D4E3E7'};
+Chart.defaults.font.family='"Source Sans 3",system-ui,sans-serif'; Chart.defaults.font.size=12.5; Chart.defaults.color=K.mute;
+Chart.defaults.borderColor=K.grid; Chart.defaults.plugins.legend.labels.boxWidth=14; Chart.defaults.plugins.legend.labels.boxHeight=3; Chart.defaults.maintainAspectRatio=false;
+function tabel(el,rows,cols){
+  const e=document.getElementById(el);
+  if(!rows||!rows.length){e.innerHTML='<p class="kosong">Data belum tersedia.</p>';return}
+  let h='<table><thead><tr>'+cols.map(c=>`<th class="${c[3]||''}">${c[1]}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(r=>{h+='<tr>'+cols.map(c=>`<td class="${c[3]||''}">${c[2]?c[2](r[c[0]],r):(r[c[0]]??'–')}</td>`).join('')+'</tr>'});
+  e.innerHTML=h+'</tbody></table>';
+}
+let map;
+
+(async function(){
+  const [R,sar,tiba,orb,konst,cg,ca,term,we,weg,pen,n2,spek,lag,deret,era,pred,skn,kerja,man,gj,sb,bb,isar,pk]=await Promise.all([
+    getJ('ringkasan_hitungan.json'),getJ('sar_20261111_ringkasan.json'),getJ('waktu_tiba_anjungan.json'),getJ('arus_orbital.json'),
+    getC('konstanta_arus_pasut.csv'),getC('c_mode1_glorys.csv'),getC('c_mode1_argo_musiman.csv'),getC('termoklin_bulanan.csv'),
+    getC('wE_bulanan.csv'),getJ('wE_grid_bulanan.json'),getC('penampang_sibutu_kemiringan.csv'),getC('n2_profil_glorys.csv'),
+    getJ('spektrum_arus_pasut.json'),getJ('lagkorelasi_sill_lereng.json'),getC('deret_arus_pasut_mentah_harmonik_residu.csv'),
+    getJ('era5_kejadian.json'),getJ('prediksi_h3.json'),getJ('skenario_h8.json'),getJ('pembagian_kerja.json'),getC('data_manifest.csv'),
+    getJ('sar_20261111_garis_puncak.geojson'),getJ('sar_20261111_vv_bounds.json'),getJ('batimetri_bounds.json'),getJ('sar/indeks_sar.json'),getJ('sar/puncak_semua.geojson')]);
+  const nov=cg?cg.find(r=>r.kelompok==='November'):null;
+  const c=sar?sar.c_terukur_bila_M2_m_s.median:null, sp=sar?sar.jarak_antarpaket_B_C_km.median:null;
+  const amp={}; (konst||[]).forEach(r=>{(amp[r.titik]=amp[r.titik]||{})[r.konstituen]=r.sumbu_mayor_m_s});
+  const uo=k=>orb?(orb.tabel.find(t=>t.amplitudo_m===k)||{}).u_lapisan_atas_m_s:null;
+  const tt=tiba?tiba.waktu_tempuh_sill_anjungan_jam:null;
+  const ev=era?(era['2026-11-11']||Object.values(era)[0]):null;
+  const angAnj=ev&&ev.anjungan_kaltara&&ev.anjungan_kaltara.kecepatan_angin_m_s, angPkt=ev&&ev.paket_SAR&&ev.paket_SAR.kecepatan_angin_m_s;
+  const total=tiba?tiba.fase_rata_jam_setelah_arus_selatan_maks+tt:null;
+
+  // ---------- 1 Ringkasan
+  document.getElementById('angka-kunci').innerHTML=[
+    [fmt(c,1),'m/s','Kecepatan gelombang internal, terlihat di foto satelit 11 Nov 2026','','Secepat orang berlari santai',
+      `Sekitar <em>${fmt(c*3.6,1)} km/jam</em>. Angka ini didapat dari foto satelit: jarak antar garis gelombang (${fmt(sp,0)} km) dibagi lama satu siklus pasang-surut (12,4 jam). Dengan kecepatan ini gelombang butuh ±${fmt(tt,0)} jam untuk sampai di anjungan.`],
+    [fmt(sp,0),'km','Jarak antar gelombang internal: satu gelombang lahir tiap siklus pasang-surut','','Berbaris rapi, seirama pasang-surut',
+      `Celah Sibutu melepas satu gelombang internal setiap ±12,4 jam, sehingga di laut mereka berbaris dengan jarak ±<em>${fmt(sp,0)} km</em>. Bagi anjungan, artinya arus kuat bisa datang lagi kira-kira <em>12 jam 25 menit</em> setelah kejadian sebelumnya.`],
+    [fmt(tt,0),'jam','Lama perjalanan dari Celah Sibutu sampai anjungan','','Ada waktu ±1,5 hari untuk bersiap',
+      `Gelombang menempuh ±${fmt(tiba&&tiba.jarak_sill_anjungan_km,0)} km lewat laut dalam, memutari perairan dangkal Pulau Sibutu. Jadi sejak arus pasang-surut terkuat terjadi di Sibutu, operator punya waktu sekitar <em>${fmt(tt,0)} jam</em> sebelum arus kuat sampai di anjungan.`],
+    [`${fmt(uo(20),1)}–${fmt(uo(60),1)}`,'m/s','Kuat arus dekat permukaan saat gelombang internal lewat','oranye','Cukup kuat untuk mengganggu operasi',
+      `Untuk gelombang internal setinggi 20–60 m. Arus ini <em>puluhan sampai ratusan kali</em> lebih kuat dari arus pasang-surut biasa di anjungan (±${fmt(amp.anjungan_kaltara&&amp.anjungan_kaltara.M2*100,1)} cm/s), cukup untuk menggeser kapal suplai yang sedang sandar dan berbahaya bagi penyelam. Biasanya berlangsung 10–30 menit.`]]
+    .map((a,i)=>`<div class="angka berpop ${a[3]}" tabindex="0"><span class="tanya" aria-hidden="true">?</span><b>${a[0]}<small>${a[1]}</small></b><span>${a[2]}</span><div class="pop" role="tooltip"><strong>${a[4]}</strong>${a[5]}</div></div>`).join('');
+  document.getElementById('ringkasan-teks').innerHTML=`
+  <p><strong>Apa penyebabnya?</strong> Arus kuat 10–30 menit di anjungan datang dari <b>gelombang internal</b>, yaitu gelombang raksasa yang berjalan di dalam laut, tepat di batas antara air hangat di atas dan air dingin di bawah (sekitar ${fmt(nov&&nov.h1_m,0)}–${fmt(nov&&nov.z_isoterm20_m,0)} m di bawah permukaan). Dari permukaan gelombang ini hampir tidak kelihatan, jadi tidak ada hubungannya dengan angin atau ombak.${angAnj?` Saat kejadian, angin di anjungan hanya sekitar <span class="num">${fmt(angAnj.rata,1)} m/s</span>.`:''}</p>
+  <p><strong>Dari mana asalnya?</strong> Dari Celah Sibutu. Di sana arus pasang-surut sangat kuat (sekitar <span class="num">${fmt(amp.sill_sibutu&&amp.sill_sibutu.M2*100,0)} cm/s</span>) dan menabrak punggung dasar laut yang dangkal. Tabrakan itulah yang melahirkan gelombang internal. Foto satelit radar 11 November 2026 merekam gelombang-gelombang ini berjarak sekitar ${fmt(sp,0)} km dan bergerak ${fmt(c,1)} m/s (sekitar ${fmt(c*3.6,0)} km/jam).</p>
+  <p><strong>Kapan datang lagi?</strong> Gelombang baru lahir kira-kira setiap 12 jam 25 menit, mengikuti irama pasang-surut, dan paling kuat sekitar bulan baru dan purnama. Dari Sibutu ke anjungan (${fmt(tiba&&tiba.jarak_sill_anjungan_km,0)} km lewat laut dalam) perjalanannya sekitar ${fmt(tt,0)} jam.</p>
+  <p><strong>Seberapa kuat?</strong> Untuk gelombang internal setinggi 20–60 m, arus dekat permukaan bisa mencapai ${fmt(uo(20),1)}–${fmt(uo(60),1)} m/s. Bandingkan dengan arus pasang-surut biasa di anjungan yang cuma sekitar ${fmt(amp.anjungan_kaltara&&amp.anjungan_kaltara.M2*100,0)} cm/s.</p>
+  <p><strong>Jadi, benarkah ini “arus pasang-surut biasa”?</strong> Benar sebagian. Pasang-surut memang pemicunya, tetapi arus kuat yang terasa di anjungan berasal dari gelombang internal, dan itu tidak tercatat di tabel pasang-surut.</p>`;
+  document.getElementById('rantai').innerHTML=`
+    <li><b>Pasang-surut kuat</b>Arus ${fmt(amp.sill_sibutu&&amp.sill_sibutu.M2*100,0)} cm/s melewati punggung laut Sibutu (±250 m)</li>
+    <li><b>Gelombang lahir</b>±${fmt(tiba&&tiba.fase_rata_jam_setelah_arus_selatan_maks,1)} jam setelah arus ke selatan paling kuat</li>
+    <li><b>Berjalan</b>${fmt(c,1)} m/s di dalam laut, ${fmt(tiba&&tiba.jarak_sill_anjungan_km,0)} km dalam ±${fmt(tt,0)} jam</li>
+    <li><b>Sampai</b>Arus ${fmt(uo(20),1)}–${fmt(uo(60),1)} m/s selama 10–30 menit</li>`;
+  document.getElementById('saran').innerHTML=`
+    <li>Pantau jadwal arus pasang-surut di Celah Sibutu: gelombang internal tiba di anjungan sekitar ${fmt(total,0)} jam setelah arus ke selatan paling kuat di sana.</li>
+    <li>Lebih waspada di sekitar bulan baru dan purnama, saat gelombangnya paling kuat.</li>
+    <li>Pasang alat ukur arus (ADCP) dan sensor suhu bertingkat di anjungan untuk memastikan jam datang dan kekuatannya.</li>`;
+  if(tiba){const pr=tiba.prakiraan_tiba.slice(-6);
+    tabel('t-waspada',pr,[['puncak_arus_selatan_sill_utc','Arus terkuat di Sibutu (UTC)',v=>v.slice(5,16),'n'],['perkiraan_tiba_anjungan_wita','Tiba di anjungan (WITA)',v=>`<b>${v.slice(5,16)}</b>`,'n']]);
+    document.querySelectorAll('#t-waspada th').forEach(th=>{th.style.background='#1D4A61';th.style.color='#fff'});
+    document.querySelectorAll('#t-waspada td').forEach(td=>{td.style.borderColor='#2B5A70';td.style.color='#E8F3F5'});
+    document.getElementById('j-datang').textContent=`sekitar ${fmt(total,0)} jam setelah arus pasang-surut terkuat di Sibutu`;}
+
+  // ---------- 2 Peta
+  map=L.map('peta-map',{zoomControl:true}).setView([3.95,119.3],7);
+  const base=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+  const ov={};
+  if(bb) ov['Kedalaman laut']=L.imageOverlay(D+'batimetri.png',bb.bounds_latlon,{opacity:.85}).addTo(map);
+  const warna={A:'#F5B800',B:'#1FB6FF',C:'#FF5A5A'};
+  const tglID=t=>new Date(t+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+  const fiturPk=(pk&&pk.features)||(gj?gj.features.map(f=>({...f,properties:{...f.properties,tanggal:'2026-11-11',keyakinan:'tinggi',keterangan:'Gelombang internal '+f.properties.garis}})):[]);
+  const tglPaket=new Set(fiturPk.map(f=>f.properties.tanggal));
+  const pkL=L.layerGroup().addTo(map); ov['Gelombang internal (tanggal terpilih)']=pkL;
+  const warnaTgl={'2026-08-24':'#B57BFF','2026-08-31':'#3BC48A','2026-11-04':'#FFD84D','2026-11-11':'#1FB6FF'};
+  function gambarPuncak(v){pkL.clearLayers();
+    const fs=fiturPk.filter(f=>v==='semua'||f.properties.tanggal===v);
+    L.geoJSON({type:'FeatureCollection',features:fs},{style:f=>({color:v==='semua'?(warnaTgl[f.properties.tanggal]||'#fff'):(warna[f.properties.garis]||'#fff'),weight:4,dashArray:f.properties.keyakinan==='sedang'?'8 6':null}),
+      onEachFeature:(f,l)=>{const q=f.properties; l.bindPopup(`<b>Gelombang internal ${q.garis} · ${tglID(q.tanggal)}</b><br>${q.keterangan}<br>Panjang garis ±${q.panjang_km} km · ${q.keyakinan==='tinggi'?'yakin':'cukup yakin'}`);
+        l.bindTooltip(v==='semua'?`${tglID(q.tanggal)} ${q.garis}`:q.garis,{permanent:v!=='semua',direction:'right',className:'lbl-puncak'})}}).addTo(pkL);
+    return fs}
+  const sarL=L.layerGroup().addTo(map); ov['Foto satelit (tanggal terpilih)']=sarL;
+  const daftarSar=((isar&&isar.citra)||[]).filter(c=>tglPaket.has(c.tanggal)); const selS=document.getElementById('sar-tgl');
+  const opsi=[...daftarSar.map(c=>({v:c.tanggal,t:tglID(c.tanggal)})),{v:'semua',t:`Semua (${daftarSar.length} tanggal sekaligus)`}];
+  if(!daftarSar.length&&sb) opsi.unshift({v:'2026-11-11',t:'11 Nov 2026'});
+  selS.innerHTML=opsi.map(o=>`<option value="${o.v}">${o.t}</option>`).join(''); selS.value='2026-11-11';
+  function gambarSar(v){sarL.clearLayers();
+    const pakai=c=>c.tanggal==='2026-11-11'&&sb?{url:D+'sar_20261111_vv.png',b:sb.bounds_latlon}:{url:D+c.berkas,b:c.bounds_latlon};
+    const fs=gambarPuncak(v);
+    if(v==='semua'){daftarSar.forEach(c=>{const p=pakai(c);L.imageOverlay(p.url,p.b,{opacity:.55}).addTo(sarL)});
+      document.getElementById('sar-ket').innerHTML=`Semua garis gelombang internal dari ${tglPaket.size} tanggal, dibedakan warnanya: `+
+        [...tglPaket].sort().map(t=>`<span style="color:${warnaTgl[t]||'#333'};font-weight:700">■</span> ${tglID(t)}`).join(', ')+'.';return}
+    const c=daftarSar.find(x=>x.tanggal===v)||{tanggal:v,cakupan:null,laut_terpotong:0,layer:'VV linear gamma0'}; const p=pakai(c);
+    L.imageOverlay(p.url,p.b,{opacity:.92}).addTo(sarL);
+    document.getElementById('sar-ket').innerHTML=(fs.length?`<b>Gelombang internal yang terlihat:</b> ${fs.map(f=>`${f.properties.garis} (${f.properties.keyakinan==='tinggi'?'yakin':'cukup yakin'})`).join(', ')}. Klik garisnya untuk keterangan.`:'')+
+      (v==='2026-11-11'?' Fotonya sudah dipertajam supaya garis gelombangnya lebih jelas.':'')}
+  selS.addEventListener('change',e=>{gambarSar(e.target.value); if(!map.hasLayer(sarL)) sarL.addTo(map)}); gambarSar('2026-11-11');
+  const tl=L.layerGroup();
+  Object.entries(TITIK).forEach(([k,[lo,la]])=>{const a=amp[k]||{};
+    L.circleMarker([la,lo],{radius:8,color:K.abyss,weight:2,fillColor:k==='anjungan_kaltara'?K.buoy:'#3BC48A',fillOpacity:1})
+     .bindPopup(`<b>${NAMA[k]}</b><br>${lo.toFixed(2)}° BT, ${la.toFixed(2)}° LU<br>Arus pasang-surut: ${fmt((a.M2||0)*100,1)} cm/s (dua kali sehari) dan ${fmt((a.K1||0)*100,1)} cm/s (sekali sehari)`).addTo(tl)});
+  ov['Titik pengamatan']=tl.addTo(map);
+  ov['Wilayah studi']=L.rectangle([[2,118],[5,121]],{color:K.ink,weight:1.5,dashArray:'5 5',fill:false}).addTo(map);
+  const weL=L.layerGroup(); ov['Naik-turun air (bulan terpilih)']=weL;
+  const weCol=v=>{const t=Math.max(-1,Math.min(1,v/0.6));return t>=0?`rgb(${Math.round(255-195*t)},${Math.round(255-115*t)},${Math.round(255-31*t)})`:`rgb(${Math.round(255+27*t)},${Math.round(255+168*t)},${Math.round(255+194*t)})`};
+  function drawWE(m){weL.clearLayers(); if(weg){const g=weg.bulan[String(m)],dlo=Math.abs(weg.lon[1]-weg.lon[0])/2,dla=Math.abs(weg.lat[1]-weg.lat[0])/2;
+    weg.lat.forEach((la,i)=>weg.lon.forEach((lo,j)=>{const v=g[i][j]; if(v===null) return;
+      L.rectangle([[la-dla,lo-dlo],[la+dla,lo+dlo]],{stroke:false,fillColor:weCol(v),fillOpacity:.65}).bindTooltip(`${v>=0?'Air naik':'Air turun'} ${fmt(Math.abs(v),3)} m/hari`).addTo(weL)}))}
+    document.getElementById('bulan-lbl').textContent=BULAN[m-1];
+    const r=(we||[]).find(x=>x.bulan==m); document.getElementById('bulan-we').textContent=r?fmt(r.wE_m_hari,3):'–'}
+  document.getElementById('bulan').addEventListener('input',e=>{drawWE(+e.target.value); if(!map.hasLayer(weL)) weL.addTo(map)});
+  drawWE(11);
+  L.control.layers({'OpenStreetMap':base},ov,{collapsed:window.innerWidth<900}).addTo(map);
+  const cd=L.control({position:'bottomleft'}); cd.onAdd=()=>{const d=L.DomUtil.create('div','coord');d.id='coord';d.textContent='Arahkan kursor untuk melihat koordinat';return d}; cd.addTo(map);
+  map.on('mousemove',e=>{document.getElementById('coord').textContent=`${e.latlng.lng.toFixed(3)}° BT, ${e.latlng.lat.toFixed(3)}° LU`});
+  document.getElementById('daftar-titik').innerHTML=Object.entries(TITIK).map(([k,[lo,la]])=>`<button class="titik-btn" onclick="map.setView([${la},${lo}],9)"><span>${NAMA[k]}</span><small>${fmt((amp[k]?.M2||0)*100,0)} cm/s</small></button>`).join('')+
+    `<button class="titik-btn" onclick="document.getElementById('sar-tgl').value='2026-11-11';document.getElementById('sar-tgl').dispatchEvent(new Event('change'));map.setView([4.1,119.9],8)"><span>Gelombang internal 11 Nov</span><small>satelit</small></button><button class="titik-btn" onclick="document.getElementById('sar-tgl').value='2026-08-24';document.getElementById('sar-tgl').dispatchEvent(new Event('change'));map.setView([5.2,119.5],9)"><span>Gelombang internal dekat sumber, 24 Agu</span><small>satelit</small></button>`;
+
+  // ---------- 3 Deret waktu
+  const sel=document.getElementById('titik'); const ada=[...new Set((deret||[]).map(r=>r.titik))];
+  ada.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NAMA[k]||k;sel.appendChild(o)});
+  let chD,chS;
+  function drawStasiun(k){
+    const rows=(deret||[]).filter(r=>r.titik===k).slice(0,24*14), lab=rows.map(r=>String(r.waktu_utc).slice(5,13));
+    const mx=Math.max(...rows.map(r=>Math.abs(r.v_mentah)));
+    document.getElementById('deret-hasil').textContent=`${NAMA[k]}: arus terkuat ${fmt(mx,2)} m/s. Garis oranye (sisa) kecil, artinya hampir semua arus di titik ini adalah arus pasang-surut.`;
+    chD&&chD.destroy(); chD=new Chart(document.getElementById('c-deret'),{type:'line',data:{labels:lab,datasets:[
+      {label:'Data model',data:rows.map(r=>r.v_mentah),borderColor:K.ink,borderWidth:1.2,pointRadius:0},
+      {label:'Hitungan pasang-surut',data:rows.map(r=>r.v_harmonik),borderColor:K.thermo,borderWidth:2,pointRadius:0},
+      {label:'Sisa (residu)',data:rows.map(r=>r.v_residu),borderColor:K.buoy,borderWidth:1.2,pointRadius:0}]},
+      options:{interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:10}},y:{title:{display:true,text:'arus utara–selatan (m/s)'}}}}});
+    const s=spek&&spek[k]; chS&&chS.destroy();
+    if(s){const pts=s.frek_cph.map((f,i)=>({x:f,y:s.daya[i]})).filter(p=>p.x<=0.3&&p.y>0);
+      chS=new Chart(document.getElementById('c-spek'),{type:'line',data:{datasets:[{label:'Daya u²+v²',data:pts,borderColor:K.halo,borderWidth:1.3,pointRadius:0,fill:{target:'origin'},backgroundColor:'rgba(42,157,176,.12)'}]},
+      options:{parsing:false,plugins:{legend:{display:false}},scales:{x:{type:'linear',title:{display:true,text:'berapa kali per jam'}},y:{type:'logarithmic',title:{display:true,text:'kekuatan'}}}}})}
+  }
+  sel.addEventListener('change',e=>drawStasiun(e.target.value)); if(ada.length) drawStasiun(ada[0]);
+  if(lag){const im=lag.korelasi.indexOf(Math.max(...lag.korelasi));
+    document.getElementById('lag-hasil').textContent=`Paling mirip (${fmt(lag.korelasi[im],2)} dari maksimum 1) bila digeser ${lag.lag_jam[im]} jam: arus di lereng hampir serempak dengan arus di Sibutu.`;
+    new Chart(document.getElementById('c-lag'),{type:'bar',data:{labels:lag.lag_jam,datasets:[{label:'korelasi',data:lag.korelasi,backgroundColor:lag.korelasi.map(v=>v>=0?K.thermo:K.buoy),borderRadius:3}]},
+      options:{plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'digeser (jam)'}},y:{min:-1,max:1,title:{display:true,text:'kemiripan'}}}}})}
+  const kon=Object.entries(amp).map(([t,a])=>({titik:NAMA[t]||t,...a}));
+  const cm=v=>fmt(v*100,1);
+  tabel('t-konst',kon,[['titik','Titik'],['M2','M2 (2×/hari)',cm,'n'],['S2','S2 (2×/hari)',cm,'n'],['N2','N2 (2×/hari)',cm,'n'],['K1','K1 (1×/hari)',cm,'n'],['O1','O1 (1×/hari)',cm,'n']]);
+
+  // ---------- 4 Hitungan
+  if(nov) document.getElementById('h1-hasil').textContent=`Lapisan air paling “kontras” ada di kedalaman ±${fmt(nov.h1_m,0)} m. Dari sini, teori memperkirakan gelombang internal berjalan ${fmt(nov.c1_m_s,2)} m/s.`;
+  if(n2){const ds=[['Rata-rata setahun',K.ink],['Des–Feb',K.buoy],['Jun–Agu',K.thermo],['November','#8A5CC2']].map(([g,col])=>({label:g,data:n2.filter(r=>r.kelompok===({'Rata-rata setahun':'Tahunan','Des–Feb':'DJF','Jun–Agu':'JJA'}[g]||g)&&r.z_m<=600).map(r=>({x:r.N_cph,y:r.z_m})),borderColor:col,borderWidth:g==='November'?2.4:1.4,pointRadius:0,showLine:true}));
+    new Chart(document.getElementById('c-n2'),{type:'scatter',data:{datasets:ds},options:{scales:{x:{title:{display:true,text:'kekuatan lapisan N (makin besar makin berlapis)'}},y:{reverse:true,title:{display:true,text:'kedalaman (m)'}}}}})}
+  if(cg){const mus=['DJF','MAM','JJA','SON'], musL=['Des–Feb','Mar–Mei','Jun–Agu','Sep–Nov'];
+    document.getElementById('h2-hasil').textContent=`Di foto satelit: ${fmt(c,2)} m/s (jarak ${fmt(sp,0)} km dibagi 12,4 jam). Teori: ±${fmt(nov.c1_m_s,1)} m/s (rumus lengkap) dan ±${fmt(nov.c_dua_lapis_m_s,1)} m/s (rumus dua lapis).`;
+    new Chart(document.getElementById('c-cbar'),{type:'bar',data:{labels:musL,datasets:[
+      {label:'Teori (model GLORYS)',data:mus.map(m=>(cg.find(r=>r.kelompok===m)||{}).c1_m_s),backgroundColor:K.halo,borderRadius:3},
+      {label:'Teori (pelampung Argo)',data:mus.map(m=>(ca&&ca.find(r=>r.musim===m)||{}).c1_median),backgroundColor:K.soft,borderRadius:3},
+      {label:'Rumus dua lapis',data:mus.map(m=>(cg.find(r=>r.kelompok===m)||{}).c_dua_lapis_m_s),backgroundColor:'#C9B26B',borderRadius:3},
+      {label:'Foto satelit',data:mus.map(()=>c),type:'line',borderColor:K.buoy,borderWidth:2.5,borderDash:[7,4],pointRadius:0}]},
+      options:{scales:{y:{min:0,title:{display:true,text:'m/s'}}}}})}
+  if(pen&&R&&R.H3){const h=R.H3,t=h.tenggara_arah_paket_SAR,b=h.selatan_menuju_cekungan;
+    document.getElementById('h3-hasil').textContent=`Lereng dasar laut jauh lebih curam dari “jalur” gelombang pasang-surut (α ≈ ${fmt(t.alpha_M2,1)} ke tenggara, ${fmt(b.alpha_M2,1)} ke selatan). Lereng seperti ini pandai melahirkan gelombang internal.`;
+    document.getElementById('h3-teks').innerHTML=`α di atas 1 artinya lereng lebih curam dari jalur gelombang (istilahnya superkritis). Bagian paling curam: kemiringan ${fmt(t.gamma_maks,2)} di kedalaman ${fmt(t.kedalaman_m,0)} m (ke tenggara) dan ${fmt(b.gamma_maks,2)} di ${fmt(b.kedalaman_m,0)} m (ke selatan).`;
+    const arah=[['tenggara_arah_paket_SAR',K.halo,'tenggara'],['selatan_menuju_cekungan',K.buoy,'selatan']];
+    new Chart(document.getElementById('c-pen'),{type:'scatter',data:{datasets:[
+      ...arah.map(([a,col,n])=>({label:'Dasar laut, '+n,data:pen.filter(r=>r.arah===a).map(r=>({x:r.jarak_km,y:r.kedalaman_m})),showLine:true,pointRadius:0,borderColor:col,borderWidth:2.2,yAxisID:'y'})),
+      ...arah.map(([a,col,n])=>({label:'Kecuraman α, '+n,data:pen.filter(r=>r.arah===a).map(r=>({x:r.jarak_km,y:Math.max(r.alpha_M2,0.01)})),showLine:true,pointRadius:0,borderColor:col,borderWidth:1,borderDash:[3,3],yAxisID:'y2'}))]},
+      options:{scales:{x:{title:{display:true,text:'jarak dari Celah Sibutu (km)'}},y:{reverse:true,title:{display:true,text:'kedalaman (m)'}},y2:{position:'right',type:'logarithmic',min:0.01,title:{display:true,text:'α (di atas 1 = sangat curam)'},grid:{drawOnChartArea:false}}}}})}
+  if(term&&we){const mn=we.reduce((a,b)=>a.wE_m_hari<b.wE_m_hari?a:b), mx=we.reduce((a,b)=>a.wE_m_hari>b.wE_m_hari?a:b);
+    document.getElementById('h4-hasil').textContent=`Batas air hangat (suhu 20 °C) hampir tetap di ${fmt(Math.min(...term.map(r=>r.z_isoterm20_m)),0)}–${fmt(Math.max(...term.map(r=>r.z_isoterm20_m)),0)} m sepanjang tahun. Angin mengangkat air paling kuat di bulan ${BULAN[mx.bulan-1]} (+${fmt(mx.wE_m_hari,2)} m/hari) dan menekannya paling kuat di bulan ${BULAN[mn.bulan-1]} (${fmt(mn.wE_m_hari,2)} m/hari).`;
+    new Chart(document.getElementById('c-term'),{type:'bar',data:{labels:BULAN,datasets:[
+      {label:'Naik/turun air (m/hari)',data:we.map(r=>r.wE_m_hari),backgroundColor:we.map(r=>r.wE_m_hari>=0?'#5B9BE6':'#E4704F'),borderRadius:3,yAxisID:'y2'},
+      {label:'Batas air 20 °C',data:term.map(r=>r.z_isoterm20_m),type:'line',borderColor:K.ink,borderWidth:2,pointRadius:2,yAxisID:'y'},
+      {label:'Suhu berubah paling tajam',data:term.map(r=>r.z_gradT_maks_m),type:'line',borderColor:'#C9A227',borderWidth:2,pointRadius:2,yAxisID:'y'},
+      {label:'Lapisan teraduk dekat permukaan',data:term.map(r=>r.mld_m),type:'line',borderColor:K.thermo,borderWidth:2,pointRadius:2,yAxisID:'y'}]},
+      options:{scales:{y:{reverse:true,min:0,title:{display:true,text:'kedalaman (m)'}},y2:{position:'right',title:{display:true,text:'naik (+) / turun (−) m/hari'},grid:{drawOnChartArea:false}}}}})}
+  if(orb){document.getElementById('h5-hasil').textContent=`Untuk gelombang setinggi 20–60 m: arus dekat permukaan ${fmt(uo(20),1)}–${fmt(uo(60),1)} m/s, sedangkan arus di lapisan bawah hampir tidak terasa.`;
+    tabel('t-orb',orb.tabel,[['amplitudo_m','Tinggi gelombang internal (m)',v=>v,'n'],['u_lapisan_atas_m_s','Arus lapisan atas (m/s)',v=>`<b>${fmt(v,2)}</b>`,'n'],['u_lapisan_bawah_m_s','Arus lapisan bawah (m/s)',v=>fmt(v,3),'n']]);
+    document.getElementById('h5-teks').innerHTML=`Rumus sederhana: arus ≈ kecepatan gelombang (${fmt(orb.c_m_s,2)} m/s) × tinggi gelombang ÷ tebal lapisan atas (${fmt(orb.h1_m,0)} m). Hanya berlaku kalau tinggi gelombang lebih kecil dari tebal lapisan atas.`}
+  if(tiba){document.getElementById('fase-hasil').textContent=`Gelombang internal B dan C sama-sama lahir sekitar ${fmt(tiba.fase_rata_jam_setelah_arus_selatan_maks,1)} jam setelah arus ke selatan paling kuat di Celah Sibutu.`;
+    tabel('t-fase',tiba.garis,[['garis','Gelombang',null,'n'],['jarak_dari_sill_km','Jarak dari sumber (km)',v=>fmt(v,0),'n'],['waktu_terbentuk_utc','Lahir (UTC)',v=>v.slice(5,16),'n'],['v_sill_m_s','Arus di sumber (m/s)',v=>fmt(v,2),'n'],['jam_setelah_arus_selatan_maks','Jam setelah arus terkuat',v=>fmt(v,1),'n']]);
+    document.getElementById('fase-teks').innerHTML=`Cara hitungnya: jam foto satelit dikurangi (jarak ÷ kecepatan). Jarak ke anjungan lewat laut dalam ${fmt(tiba.jarak_sill_anjungan_km,0)} km, karena garis lurusnya (${fmt(tiba.jarak_garis_lurus_km,0)} km) terhalang perairan dangkal Pulau Sibutu. Perjalanannya sekitar ${fmt(tt,1)} jam.`}
+
+  // ---------- 5 Prediksi
+  const hasil=[['c','Kecepatan gelombang internal (m/s)',c],['jarak_antarpaket_km','Jarak antar gelombang internal (km)',sp],['waktu_tempuh_jam','Lama perjalanan Sibutu → anjungan (jam)',tt],
+    ['c1_teori','Kecepatan menurut teori lengkap, Nov (m/s)',nov&&nov.c1_m_s],['termoklin_m','Kedalaman batas air hangat 20 °C, Nov (m)',nov&&nov.z_isoterm20_m],
+    ['arus_orbital_m_s','Arus dekat permukaan, gelombang 40 m (m/s)',uo(40)],['arus_pasut_anjungan_cm_s','Arus pasang-surut biasa di anjungan (cm/s)',amp.anjungan_kaltara&&amp.anjungan_kaltara.M2*100]];
+  tabel('t-pred',hasil.map(([k,n,d])=>{const p=pred&&pred[k];const pv=p&&p.nilai!=null?p.nilai:null;return {n,pv,d,s:(pv!==null&&d!=null)?d-pv:null,ket:(p&&p.penjelasan)||''}}),
+    [['n','Yang dibandingkan'],['pv','Tebakan H3',v=>v===null?'<span class="kosong">belum diisi</span>':fmt(v,2),'n'],['d','Hasil data',v=>`<b>${fmt(v,2)}</b>`,'n'],['s','Selisih',v=>fmt(v,2),'n'],['ket','Kenapa berbeda',null,'teks']]);
+
+  // ---------- 6 Uji klaim
+  const bukti=[
+    ['ya','✓','Benar: pasang-surut yang memicunya',`Gelombang internal di foto satelit berjarak ${fmt(sp,0)} km dan berjalan ${fmt(c,2)} m/s, artinya satu gelombang lahir setiap ±12,4 jam, persis seirama pasang-surut. Gelombang B dan C juga lahir pada saat yang sama dalam siklus pasang-surut di Celah Sibutu, tempat arusnya mencapai ${fmt(amp.sill_sibutu&&amp.sill_sibutu.M2*100,0)} cm/s.`,`<button class="btn" onclick="keTab('peta');setTimeout(()=>map.setView([4.1,119.9],8),120)">Lihat gelombang di peta</button>`],
+    ['tidak','✕','Tetapi arus kuatnya bukan arus pasang-surut biasa',`Tabel pasang-surut hanya menghitung arus pasang-surut biasa, dan di anjungan arus itu cuma ${fmt(amp.anjungan_kaltara&&amp.anjungan_kaltara.M2*100,1)} cm/s. Saat gelombang internal setinggi 20–60 m lewat, arus dekat permukaan bisa ${fmt(uo(20),1)}–${fmt(uo(60),1)} m/s, puluhan sampai ratusan kali lebih kuat.`,`<button class="btn" onclick="keTab('peta');setTimeout(()=>map.setView([3.6,118.25],9),120)">Lihat anjungan</button><button class="btn garis" onclick="lihatStasiun('anjungan_kaltara')">Grafik arus anjungan</button>`],
+    ['tidak','✕','Bukan karena angin atau ombak',angAnj?`Data angin ERA5 tanggal 10–12 Nov 2026: rata-rata hanya ${fmt(angAnj.rata,1)} m/s di anjungan dan ${fmt(angPkt&&angPkt.rata,1)} m/s di lokasi gelombang internal (paling kencang ${fmt(angPkt&&angPkt.maks,1)} m/s). Itu angin lemah sampai sedang.`:'Data angin saat kejadian belum tersedia.','']];
+  document.getElementById('bukti').innerHTML=bukti.map(b=>`<div class="kartu"><div class="bukti"><div class="ik ${b[0]}">${b[1]}</div><div><h3>${b[2]}</h3><p>${b[3]}</p>${b[4]}</div></div></div>`).join('');
+
+  // ---------- 7 Kalkulator
+  const def={h1:nov?nov.h1_m:70,g:nov?nov.g_aksen:0.045,H:nov?nov.H_m:4800,eta:40,d:tiba?tiba.jarak_sill_anjungan_km:236};
+  const ids={h1:'k-h1',g:'k-g',H:'k-H',eta:'k-eta',d:'k-d'};
+  const setDef=()=>Object.entries(ids).forEach(([k,id])=>document.getElementById(id).value=+(+def[k]).toFixed(k==='g'?4:1));
+  function hitung(){const v=k=>+document.getElementById(ids[k]).value;const h1=v('h1'),g=v('g'),H=v('H'),eta=v('eta'),d=v('d');
+    const c2=Math.sqrt(g*h1*(H-h1)/H), cc=document.getElementById('k-mode').value==='sar'&&c?c:c2, t=d*1000/cc/3600, ua=cc*eta/h1;
+    const kmj=cc*3.6, lam=cc*44714/1000, hari=t/24, uPas=amp.anjungan_kaltara?amp.anjungan_kaltara.M2:0.0128;
+    const banding=(x,y,sat)=>{if(!y)return '';const dp=sat==='jam'?1:2, kata=sat==='jam'?(x>y?'lebih lama':'lebih singkat'):(x>y?'lebih cepat':'lebih lambat');return Math.abs(x-y)/y<0.03?`hampir sama dengan angka data (${fmt(y,dp)} ${sat})`:`${kata} ${fmt(Math.abs(x-y)/y*100,0)}% dari angka data (${fmt(y,dp)} ${sat})`};
+    const tingkat=ua<0.3?['ringan','Kapal dan peralatan di anjungan umumnya masih aman.']:ua<0.75?['sedang','Setara arus sungai yang cukup deras: penyelam dan kapal kecil mulai kesulitan.']:ua<1.5?['kuat','Bisa menggeser kapal suplai yang sedang sandar, menarik pipa dan kabel, dan berbahaya bagi penyelam.']:['sangat kuat','Lebih deras dari kebanyakan sungai besar: operasi crane, sandar kapal, dan penyelaman sebaiknya dihentikan.'];
+    const kotak=(angka,label,judul,isi)=>`<div class="kotak" tabindex="0"><span class="tanya" aria-hidden="true">?</span><b>${angka}</b><span>${label}</span><div class="pop" role="tooltip"><strong>${judul}</strong>${isi}</div></div>`;
+    const tidakBerlaku=eta>=h1?' <em>Catatan: tinggi gelombang melebihi tebal lapisan atas, jadi angka ini tidak berlaku.</em>':'';
+    document.getElementById('k-out').innerHTML=
+      kotak(fmt(c2,2),`kecepatan gelombang menurut rumus (m/s)${c?`; foto satelit ${fmt(c,2)}`:''}`,'Seberapa cepat gelombangnya?',
+        `Gelombang internal berjalan ±<em>${fmt(c2*3.6,1)} km/jam</em>, kira-kira secepat orang berlari santai. Angka ini ${banding(c2,nov&&nov.c_dua_lapis_m_s,'m/s')}. Lapisan air hangat yang lebih tebal atau beda berat air yang lebih besar membuat gelombang makin cepat, sehingga datang lebih awal ke anjungan.`)+
+      kotak(fmt(t,1),`lama perjalanan ${fmt(d,0)} km ke anjungan (jam)`,'Kapan gelombangnya sampai?',
+        `Gelombang yang lahir di Celah Sibutu baru tiba di anjungan sekitar <em>${fmt(t,0)} jam</em> kemudian (±${fmt(hari,1)} hari). ${banding(t,tt,'jam').replace(/^./,m=>m.toUpperCase())}. Artinya ada waktu ±${fmt(t,0)} jam untuk bersiap setelah arus pasang-surut terkuat di Sibutu. Makin lambat gelombangnya, makin panjang waktu bersiapnya.`)+
+      kotak(fmt(lam,0),'jarak antar gelombang internal (km)','Seberapa rapat barisannya?',
+        `Setiap ±12,4 jam lahir satu gelombang baru, jadi di laut mereka berbaris dengan jarak ±<em>${fmt(lam,0)} km</em>. Jaraknya ikut berubah dengan kecepatan, tetapi jeda waktu antar kejadian di anjungan selalu sama: arus kuat bisa datang lagi kira-kira <em>12 jam 25 menit</em> kemudian.`)+
+      kotak(fmt(ua,2),'arus dekat permukaan saat gelombang lewat (m/s)',`Arusnya tergolong ${tingkat[0]}`,
+        `${tingkat[1]} Arus ini ±<em>${fmt(ua/uPas,0)} kali</em> lebih kuat dari arus pasang-surut biasa di anjungan (±${fmt(uPas*100,1)} cm/s) dan biasanya berlangsung 10–30 menit. Gelombang yang lebih tinggi atau lapisan atas yang lebih tipis membuat arusnya makin kuat.${tidakBerlaku}`);
+    document.getElementById('k-warn').innerHTML=eta>=h1?'<p class="peringatan">Tinggi gelombang tidak boleh melebihi tebal lapisan atas; hasilnya jadi tidak berlaku.</p>':`<p class="ket">Sebagai pembanding, angka dari data: kecepatan ${fmt(nov&&nov.c_dua_lapis_m_s,2)} m/s (rumus) dan lama perjalanan ${fmt(tt,1)} jam.</p>`}
+  setDef(); hitung();
+  Object.values(ids).concat('k-mode').forEach(id=>document.getElementById(id).addEventListener('input',hitung));
+  document.getElementById('k-dangkal').onclick=()=>{document.getElementById('k-h1').value=Math.max(5,+def.h1-30);document.getElementById('k-mode').value='teori';hitung()};
+  document.getElementById('k-reset').onclick=()=>{setDef();hitung()};
+
+  // ---------- 8, 9
+  if(skn) document.getElementById('skenario-isi').className='g g2';
+  if(skn) document.getElementById('skenario-isi').innerHTML=`<div class="kartu"><h3>${skn.judul||'Skenario H8'}</h3><div class="prosa" style="margin-top:6px"><p>${skn.jawaban||''}</p></div></div><div class="kartu"><h3>Cara menghitung</h3><p class="ket">Kami memakai tab Bagaimana Jika dengan angka yang diminta soal; angka dasarnya dari data lokasi.</p></div>`;
+  const grup={}; (man||[]).filter(r=>r.kode).forEach(r=>{const k=r.kode+'|'+r.dataset+'|'+String(r.produk_id).split('/').pop().trim();
+    (grup[k]=grup[k]||{kode:r.kode,dataset:r.dataset,produk:String(r.produk_id??''),periode:[],berkas:0,unduh:String(r.tanggal_unduh??'').slice(0,10)}); grup[k].berkas++; grup[k].periode.push(String(r.periode??''))});
+  const ringkasPeriode=a=>{const u=[...new Set(a)]; if(u.length<=2) return u.join('; '); const th=u.map(x=>x.match(/\d{4}/)?.[0]).filter(Boolean).sort(); return th.length?`${th[0]}–${th[th.length-1]} (${u.length} bagian)`:u[0]};
+  tabel('t-manifest',Object.values(grup).sort((a,b)=>a.kode.localeCompare(b.kode,undefined,{numeric:true})),
+    [['kode','Kode'],['dataset','Data'],['produk','Produk / ID',v=>v.length>72?v.slice(0,72)+'…':v],['periode','Periode',ringkasPeriode],['berkas','Berkas',v=>v,'n'],['unduh','Diunduh']]);
+  const m=location.hostname.match(/^(.+)\.github\.io$/); const repo=m?`https://github.com/${m[1]}/${location.pathname.split('/')[1]}`:null;
+  document.getElementById('repo').innerHTML=repo?`<a href="${repo}">${repo}</a><br><span class="ket">Versi final: tag <code>v1.0-final</code></span>`:'Tautan muncul otomatis saat dibuka dari GitHub Pages. Versi final: tag <code>v1.0-final</code>.';
+  if(kerja){const ag=kerja.anggota||kerja; document.getElementById('kerja').innerHTML=(kerja.keterangan?`<p style="margin:0 0 10px">${kerja.keterangan}</p>`:'')+
+    '<table><thead><tr><th>Anggota</th><th class="n">NIM</th></tr></thead><tbody>'+ag.map(k=>`<tr><td>${k.nama}</td><td class="n">${k.nim||k.tugas||''}</td></tr>`).join('')+'</tbody></table>'}
+})();
+
+// ---------- tab
+const URUT=[...document.querySelectorAll('nav button')].map(b=>b.dataset.tab);
+function keTab(id,push=true){
+  if(!URUT.includes(id)) id=URUT[0];
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+  if(push) history.replaceState(null,'','#'+id);
+  const top=document.querySelector('nav').offsetTop; if(window.scrollY>top) window.scrollTo({top});
+  if(id==='peta'&&map) setTimeout(()=>map.invalidateSize(),60);
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>keTab(b.dataset.tab)));
+document.querySelectorAll('.tab-panel').forEach((p,i)=>{const d=document.createElement('div');d.className='panel-nav';
+  const nm=t=>document.querySelector(`nav button[data-tab="${t}"]`).textContent.replace(/^\d+/,'');
+  d.innerHTML=(URUT[i-1]?`<button onclick="keTab('${URUT[i-1]}')">‹ ${nm(URUT[i-1])}</button>`:'<span></span>')+(URUT[i+1]?`<button onclick="keTab('${URUT[i+1]}')">${nm(URUT[i+1])} ›</button>`:'<span></span>');p.appendChild(d)});
+window.addEventListener('hashchange',()=>keTab(location.hash.slice(1),false));
+keTab(location.hash.slice(1),false);
+function lihatStasiun(k){keTab('stasiun');const s=document.getElementById('titik');s.value=k;s.dispatchEvent(new Event('change'))}
+</script>
+</body>
+</html>
