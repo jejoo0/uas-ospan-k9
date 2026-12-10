@@ -1,0 +1,31 @@
+{
+ "_sumber": "Proposal H3 Kelompok 9 (10 Des 2026): prediksi dari teori dua lapis dan nilai khas literatur, tanpa memakai hasil olahan data. Asumsi: h1 = 100 m, delta-rho = 3 kg/m3, H = 4000 m, N rata-rata 2e-3 rad/s.",
+ "c": {
+  "nilai": 1.7,
+  "penjelasan": "Data 0,35 m/s lebih cepat. Lapisan air di sini ternyata lebih “kontras” dari tebakan kami, dan gelombang internal yang besar memang sedikit lebih cepat dari teori sederhana."
+ },
+ "jarak_antarpaket_km": {
+  "nilai": 76,
+  "penjelasan": "Rumusnya (jarak = kecepatan × 12,4 jam) terbukti benar. Selisih 16 km muncul karena kecepatannya lebih besar: 2,05 × 12,42 jam = 92 km."
+ },
+ "waktu_tempuh_jam": {
+  "nilai": 33,
+  "penjelasan": "Hampir tepat, tapi karena dua kesalahan saling menutupi: jalurnya lebih panjang (236 km, memutar lewat laut dalam karena perairan dangkal Pulau Sibutu) dan gelombangnya lebih cepat."
+ },
+ "c1_teori": {
+  "nilai": 2.5,
+  "penjelasan": "Tebakan kami terlalu kecil karena laut di sini lebih dalam (4.833 m, bukan 4.000 m) dan lapisan airnya lebih kontras dari angka umum yang kami pakai."
+ },
+ "termoklin_m": {
+  "nilai": 100,
+  "penjelasan": "Batas air 20 °C di Laut Sulawesi ternyata lebih dalam (±130 m), walaupun perubahan suhu paling tajam ada lebih dangkal (±72 m)."
+ },
+ "arus_orbital_m_s": {
+  "nilai": 0.7,
+  "penjelasan": "Hasil data lebih besar karena lapisan air hangat di atas lebih tipis (±72 m, bukan 100 m) dan gelombangnya lebih cepat. Besarnya tetap sekitar 1 m/s."
+ },
+ "arus_pasut_anjungan_cm_s": {
+  "nilai": 10,
+  "penjelasan": "Rumus sederhana kami terlalu besar untuk lokasi yang jauh dari Celah Sibutu; model laut hanya memberi ±1 cm/s. Selisih ini justru menguatkan bahwa arus kuat di anjungan bukan arus pasang-surut biasa."
+ }
+}

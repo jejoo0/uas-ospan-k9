@@ -1,0 +1,774 @@
+{
+ "type": "FeatureCollection",
+ "keterangan": "Hanya tanggal yang memperlihatkan gelombang internal; tanggal lain sengaja tidak ditandai.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-08-24",
+    "garis": "A",
+    "keyakinan": "tinggi",
+    "panjang_km": 22,
+    "keterangan": "Gelombang internal berbentuk lengkung di mulut utara Celah Sibutu, bergerak ke arah Laut Sulu",
+    "sumber": "data/raw/SAR_sentinel1/2026-08-24-00_00_2026-08-24-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.3227,
+      5.4251
+     ],
+     [
+      119.3352,
+      5.4343
+     ],
+     [
+      119.3478,
+      5.4427
+     ],
+     [
+      119.3603,
+      5.4504
+     ],
+     [
+      119.3729,
+      5.4573
+     ],
+     [
+      119.3854,
+      5.4635
+     ],
+     [
+      119.398,
+      5.4689
+     ],
+     [
+      119.4105,
+      5.4736
+     ],
+     [
+      119.4231,
+      5.4774
+     ],
+     [
+      119.4356,
+      5.4806
+     ],
+     [
+      119.4481,
+      5.483
+     ],
+     [
+      119.4607,
+      5.4846
+     ],
+     [
+      119.4732,
+      5.4855
+     ],
+     [
+      119.4858,
+      5.4856
+     ],
+     [
+      119.4983,
+      5.4849
+     ],
+     [
+      119.5109,
+      5.4836
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-08-24",
+    "garis": "B",
+    "keyakinan": "tinggi",
+    "panjang_km": 22,
+    "keterangan": "Gelombang internal lengkung kedua, lebih dekat ke sumbernya di Celah Sibutu",
+    "sumber": "data/raw/SAR_sentinel1/2026-08-24-00_00_2026-08-24-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.3861,
+      5.1318
+     ],
+     [
+      119.3996,
+      5.1326
+     ],
+     [
+      119.4131,
+      5.1331
+     ],
+     [
+      119.4265,
+      5.1336
+     ],
+     [
+      119.44,
+      5.1339
+     ],
+     [
+      119.4535,
+      5.134
+     ],
+     [
+      119.467,
+      5.1341
+     ],
+     [
+      119.4805,
+      5.134
+     ],
+     [
+      119.494,
+      5.1337
+     ],
+     [
+      119.5074,
+      5.1334
+     ],
+     [
+      119.5209,
+      5.1328
+     ],
+     [
+      119.5344,
+      5.1322
+     ],
+     [
+      119.5479,
+      5.1314
+     ],
+     [
+      119.5614,
+      5.1305
+     ],
+     [
+      119.5749,
+      5.1295
+     ],
+     [
+      119.5884,
+      5.1283
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-08-24",
+    "garis": "C",
+    "keyakinan": "sedang",
+    "panjang_km": 49,
+    "keterangan": "Garis gelombang internal panjang di sebelah selatan Celah Sibutu, bergerak ke tenggara",
+    "sumber": "data/raw/SAR_sentinel1/2026-08-24-00_00_2026-08-24-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.6714,
+      4.2094
+     ],
+     [
+      119.7097,
+      4.2269
+     ],
+     [
+      119.7459,
+      4.2444
+     ],
+     [
+      119.7799,
+      4.2619
+     ],
+     [
+      119.8118,
+      4.2794
+     ],
+     [
+      119.8415,
+      4.2969
+     ],
+     [
+      119.8691,
+      4.3145
+     ],
+     [
+      119.8945,
+      4.332
+     ],
+     [
+      119.9178,
+      4.3495
+     ],
+     [
+      119.9389,
+      4.367
+     ],
+     [
+      119.9578,
+      4.3845
+     ],
+     [
+      119.9746,
+      4.402
+     ],
+     [
+      119.9893,
+      4.4196
+     ],
+     [
+      120.0018,
+      4.4371
+     ],
+     [
+      120.0121,
+      4.4546
+     ],
+     [
+      120.0203,
+      4.4721
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-08-31",
+    "garis": "A",
+    "keyakinan": "tinggi",
+    "panjang_km": 84,
+    "keterangan": "Garis gelombang internal yang paling depan, panjang dan jelas, bergerak ke tenggara",
+    "sumber": "data/raw/SAR_sentinel1/2026-08-31-00_00_2026-08-31-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.859,
+      3.1134
+     ],
+     [
+      119.9009,
+      3.1369
+     ],
+     [
+      119.9428,
+      3.161
+     ],
+     [
+      119.9846,
+      3.1858
+     ],
+     [
+      120.0265,
+      3.2113
+     ],
+     [
+      120.0684,
+      3.2375
+     ],
+     [
+      120.1102,
+      3.2644
+     ],
+     [
+      120.1521,
+      3.292
+     ],
+     [
+      120.1939,
+      3.3203
+     ],
+     [
+      120.2358,
+      3.3493
+     ],
+     [
+      120.2777,
+      3.379
+     ],
+     [
+      120.3195,
+      3.4093
+     ],
+     [
+      120.3614,
+      3.4404
+     ],
+     [
+      120.4033,
+      3.4721
+     ],
+     [
+      120.4451,
+      3.5046
+     ],
+     [
+      120.487,
+      3.5377
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-08-31",
+    "garis": "B",
+    "keyakinan": "tinggi",
+    "panjang_km": 22,
+    "keterangan": "Gelombang-gelombang kecil yang mengikuti di belakang garis A",
+    "sumber": "data/raw/SAR_sentinel1/2026-08-31-00_00_2026-08-31-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      120.2877,
+      3.0912
+     ],
+     [
+      120.2993,
+      3.1006
+     ],
+     [
+      120.3109,
+      3.1096
+     ],
+     [
+      120.3225,
+      3.1181
+     ],
+     [
+      120.3342,
+      3.1262
+     ],
+     [
+      120.3458,
+      3.1339
+     ],
+     [
+      120.3574,
+      3.1412
+     ],
+     [
+      120.369,
+      3.148
+     ],
+     [
+      120.3806,
+      3.1545
+     ],
+     [
+      120.3922,
+      3.1605
+     ],
+     [
+      120.4038,
+      3.166
+     ],
+     [
+      120.4154,
+      3.1712
+     ],
+     [
+      120.427,
+      3.1759
+     ],
+     [
+      120.4386,
+      3.1802
+     ],
+     [
+      120.4502,
+      3.1841
+     ],
+     [
+      120.4618,
+      3.1876
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tanggal": "2026-11-04",
+    "garis": "A",
+    "keyakinan": "sedang",
+    "panjang_km": 55,
+    "keterangan": "Satu garis gelombang internal melengkung di selatan Celah Sibutu",
+    "sumber": "data/raw/SAR_sentinel1/2026-11-04-00_00_2026-11-04-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.5945,
+      3.9386
+     ],
+     [
+      119.6137,
+      3.9697
+     ],
+     [
+      119.6314,
+      4.0009
+     ],
+     [
+      119.6478,
+      4.0321
+     ],
+     [
+      119.6628,
+      4.0632
+     ],
+     [
+      119.6764,
+      4.0944
+     ],
+     [
+      119.6886,
+      4.1255
+     ],
+     [
+      119.6994,
+      4.1567
+     ],
+     [
+      119.7089,
+      4.1878
+     ],
+     [
+      119.7169,
+      4.219
+     ],
+     [
+      119.7236,
+      4.2502
+     ],
+     [
+      119.7289,
+      4.2813
+     ],
+     [
+      119.7328,
+      4.3125
+     ],
+     [
+      119.7354,
+      4.3436
+     ],
+     [
+      119.7365,
+      4.3748
+     ],
+     [
+      119.7363,
+      4.406
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.888,
+      4.419
+     ],
+     [
+      119.8998,
+      4.4368
+     ],
+     [
+      119.9113,
+      4.4547
+     ],
+     [
+      119.9223,
+      4.4725
+     ],
+     [
+      119.9329,
+      4.4904
+     ],
+     [
+      119.9431,
+      4.5082
+     ],
+     [
+      119.9528,
+      4.5261
+     ],
+     [
+      119.9622,
+      4.5439
+     ],
+     [
+      119.9711,
+      4.5617
+     ],
+     [
+      119.9797,
+      4.5796
+     ],
+     [
+      119.9878,
+      4.5974
+     ],
+     [
+      119.9955,
+      4.6153
+     ],
+     [
+      120.0028,
+      4.6331
+     ],
+     [
+      120.0097,
+      4.6509
+     ],
+     [
+      120.0161,
+      4.6688
+     ],
+     [
+      120.0222,
+      4.6866
+     ],
+     [
+      120.0278,
+      4.7045
+     ],
+     [
+      120.033,
+      4.7223
+     ],
+     [
+      120.0379,
+      4.7402
+     ],
+     [
+      120.0423,
+      4.758
+     ]
+    ]
+   },
+   "properties": {
+    "tanggal": "2026-11-11",
+    "garis": "A",
+    "keyakinan": "tinggi",
+    "panjang_km": 41,
+    "keterangan": "Gelombang internal A, bergerak ke arah 114° (timur-tenggara); dipakai untuk hitungan H2",
+    "sumber": "data/derived/sar_20261111_garis_puncak.geojson"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.7846,
+      4.0504
+     ],
+     [
+      119.8172,
+      4.0779
+     ],
+     [
+      119.8497,
+      4.1056
+     ],
+     [
+      119.8823,
+      4.1336
+     ],
+     [
+      119.9149,
+      4.1619
+     ],
+     [
+      119.9474,
+      4.1904
+     ],
+     [
+      119.98,
+      4.2192
+     ],
+     [
+      120.0126,
+      4.2483
+     ],
+     [
+      120.0452,
+      4.2777
+     ],
+     [
+      120.0777,
+      4.3074
+     ],
+     [
+      120.1103,
+      4.3373
+     ],
+     [
+      120.1429,
+      4.3675
+     ],
+     [
+      120.1754,
+      4.398
+     ],
+     [
+      120.208,
+      4.4288
+     ],
+     [
+      120.2406,
+      4.4598
+     ],
+     [
+      120.2732,
+      4.4911
+     ],
+     [
+      120.3057,
+      4.5227
+     ],
+     [
+      120.3383,
+      4.5546
+     ],
+     [
+      120.3709,
+      4.5868
+     ],
+     [
+      120.4035,
+      4.6192
+     ]
+    ]
+   },
+   "properties": {
+    "tanggal": "2026-11-11",
+    "garis": "B",
+    "keyakinan": "tinggi",
+    "panjang_km": 93,
+    "keterangan": "Gelombang internal B, bergerak ke arah 137° (tenggara); dipakai untuk hitungan H2",
+    "sumber": "data/derived/sar_20261111_garis_puncak.geojson"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      119.7886,
+      3.1233
+     ],
+     [
+      119.8142,
+      3.1377
+     ],
+     [
+      119.8399,
+      3.1522
+     ],
+     [
+      119.8655,
+      3.1666
+     ],
+     [
+      119.8911,
+      3.181
+     ],
+     [
+      119.9168,
+      3.1955
+     ],
+     [
+      119.9424,
+      3.2099
+     ],
+     [
+      119.968,
+      3.2243
+     ],
+     [
+      119.9937,
+      3.2387
+     ],
+     [
+      120.0193,
+      3.2531
+     ],
+     [
+      120.0449,
+      3.2675
+     ],
+     [
+      120.0706,
+      3.2819
+     ],
+     [
+      120.0962,
+      3.2963
+     ],
+     [
+      120.1219,
+      3.3107
+     ],
+     [
+      120.1475,
+      3.3251
+     ],
+     [
+      120.1731,
+      3.3395
+     ],
+     [
+      120.1988,
+      3.3539
+     ],
+     [
+      120.2244,
+      3.3682
+     ],
+     [
+      120.25,
+      3.3826
+     ],
+     [
+      120.2757,
+      3.397
+     ]
+    ]
+   },
+   "properties": {
+    "tanggal": "2026-11-11",
+    "garis": "C",
+    "keyakinan": "tinggi",
+    "panjang_km": 62,
+    "keterangan": "Gelombang internal C, bergerak ke arah 151° (tenggara); dipakai untuk hitungan H2",
+    "sumber": "data/derived/sar_20261111_garis_puncak.geojson"
+   }
+  }
+ ]
+}

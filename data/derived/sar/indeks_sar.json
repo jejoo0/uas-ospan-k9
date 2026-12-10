@@ -1,0 +1,77 @@
+{
+ "keterangan": "Overlay Sentinel-1 untuk tanggal yang memperlihatkan gelombang internal (lihat puncak_semua.geojson).",
+ "citra": [
+  {
+   "tanggal": "2026-08-24",
+   "berkas": "sar/sar_20260824.png",
+   "layer": "VV decibel gamma0",
+   "bounds_latlon": [
+    [
+     2.998797,
+     118.498535
+    ],
+    [
+     5.506212,
+     120.498047
+    ]
+   ],
+   "cakupan": 0.781,
+   "laut_terpotong": 0.101,
+   "sumber": "data/raw/SAR_sentinel1/2026-08-24-00_00_2026-08-24-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+  },
+  {
+   "tanggal": "2026-08-31",
+   "berkas": "sar/sar_20260831.png",
+   "layer": "VV decibel gamma0",
+   "bounds_latlon": [
+    [
+     2.998797,
+     118.498535
+    ],
+    [
+     5.506212,
+     120.498047
+    ]
+   ],
+   "cakupan": 0.343,
+   "laut_terpotong": 0.951,
+   "sumber": "data/raw/SAR_sentinel1/2026-08-31-00_00_2026-08-31-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+  },
+  {
+   "tanggal": "2026-11-04",
+   "berkas": "sar/sar_20261104.png",
+   "layer": "VV decibel gamma0",
+   "bounds_latlon": [
+    [
+     2.998797,
+     118.498535
+    ],
+    [
+     5.506212,
+     120.498047
+    ]
+   ],
+   "cakupan": 0.781,
+   "laut_terpotong": 0.54,
+   "sumber": "data/raw/SAR_sentinel1/2026-11-04-00_00_2026-11-04-23_59_Sentinel-1_IW_VV_VH_VV_-_decibel_gamma0.tiff"
+  },
+  {
+   "tanggal": "2026-11-11",
+   "berkas": "sar/sar_20261111.png",
+   "layer": "VV linear gamma0",
+   "bounds_latlon": [
+    [
+     2.998797,
+     118.498535
+    ],
+    [
+     5.506212,
+     120.498047
+    ]
+   ],
+   "cakupan": 0.343,
+   "laut_terpotong": 0.0,
+   "sumber": "data/raw/SAR_sentinel1/2026-11-11-00_00_2026-11-11-23_59_Sentinel-1_IW_VV_VH_VV_-_linear_gamma0.tiff"
+  }
+ ]
+}

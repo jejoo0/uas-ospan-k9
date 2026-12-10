@@ -1,0 +1,131 @@
+{
+ "waktu_citra_utc": "2026-11-11 21:41:00",
+ "c_terukur_m_s": 2.05,
+ "jarak_sill_anjungan_km": 236.2,
+ "jarak_garis_lurus_km": 204.3,
+ "titik_belok_lintasan": [
+  119.6,
+  4.2
+ ],
+ "waktu_tempuh_sill_anjungan_jam": 32.0,
+ "garis": [
+  {
+   "garis": "A",
+   "jarak_dari_sill_km": 50.0,
+   "waktu_terbentuk_utc": "2026-11-11 14:54:00",
+   "u_sill_m_s": -0.11,
+   "v_sill_m_s": 0.255,
+   "kecepatan_sill_m_s": 0.277,
+   "arah_arus_sill_deg": 337,
+   "jam_setelah_arus_selatan_maks": 8.2
+  },
+  {
+   "garis": "B",
+   "jarak_dari_sill_km": 80.3,
+   "waktu_terbentuk_utc": "2026-11-11 10:48:00",
+   "u_sill_m_s": -0.202,
+   "v_sill_m_s": 0.604,
+   "kecepatan_sill_m_s": 0.636,
+   "arah_arus_sill_deg": 341,
+   "jam_setelah_arus_selatan_maks": 4.1
+  },
+  {
+   "garis": "C",
+   "jarak_dari_sill_km": 178.1,
+   "waktu_terbentuk_utc": "2026-11-10 21:33:00",
+   "u_sill_m_s": 0.129,
+   "v_sill_m_s": -0.231,
+   "kecepatan_sill_m_s": 0.264,
+   "arah_arus_sill_deg": 151,
+   "jam_setelah_arus_selatan_maks": 3.1
+  }
+ ],
+ "fase_rata_jam_setelah_arus_selatan_maks": 3.6,
+ "prakiraan_tiba": [
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-08 05:20:00",
+   "v_puncak_m_s": -0.648,
+   "paket_terbentuk_utc": "2026-11-08 08:56:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-09 16:57:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-10 00:57:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-08 17:30:00",
+   "v_puncak_m_s": -0.885,
+   "paket_terbentuk_utc": "2026-11-08 21:06:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-10 05:07:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-10 13:07:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-09 05:50:00",
+   "v_puncak_m_s": -0.619,
+   "paket_terbentuk_utc": "2026-11-09 09:26:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-10 17:27:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-11 01:27:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-09 18:00:00",
+   "v_puncak_m_s": -1.056,
+   "paket_terbentuk_utc": "2026-11-09 21:36:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-11 05:37:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-11 13:37:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-10 06:20:00",
+   "v_puncak_m_s": -0.571,
+   "paket_terbentuk_utc": "2026-11-10 09:56:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-11 17:57:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-12 01:57:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-10 18:30:00",
+   "v_puncak_m_s": -1.161,
+   "paket_terbentuk_utc": "2026-11-10 22:06:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-12 06:07:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-12 14:07:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-11 06:40:00",
+   "v_puncak_m_s": -0.508,
+   "paket_terbentuk_utc": "2026-11-11 10:16:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-12 18:17:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-13 02:17:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-11 18:50:00",
+   "v_puncak_m_s": -1.205,
+   "paket_terbentuk_utc": "2026-11-11 22:26:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-13 06:27:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-13 14:27:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-12 07:00:00",
+   "v_puncak_m_s": -0.436,
+   "paket_terbentuk_utc": "2026-11-12 10:36:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-13 18:37:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-14 02:37:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-12 19:20:00",
+   "v_puncak_m_s": -1.201,
+   "paket_terbentuk_utc": "2026-11-12 22:56:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-14 06:57:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-14 14:57:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-13 07:20:00",
+   "v_puncak_m_s": -0.362,
+   "paket_terbentuk_utc": "2026-11-13 10:56:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-14 18:57:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-15 02:57:00"
+  },
+  {
+   "puncak_arus_selatan_sill_utc": "2026-11-13 19:50:00",
+   "v_puncak_m_s": -1.155,
+   "paket_terbentuk_utc": "2026-11-13 23:26:00",
+   "perkiraan_tiba_anjungan_utc": "2026-11-15 07:27:00",
+   "perkiraan_tiba_anjungan_wita": "2026-11-15 15:27:00"
+  }
+ ],
+ "asumsi": "Paket menjalar dari sill ke anjungan dengan kecepatan terukur (SAR) lewat laut dalam (sill -> 119.6E 4.2N -> anjungan, kedalaman min ~200 m), karena garis lurus melintasi paparan dangkal P. Sibutu; sektor barat daya tidak teramati langsung pada citra 2026-11-11."
+}

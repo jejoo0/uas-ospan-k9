@@ -1,0 +1,499 @@
+{
+ "H1_glorys": {
+  "Tahunan": {
+   "kelompok": "Tahunan",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.777,
+   "c2_m_s": 1.52,
+   "c_dua_lapis_m_s": 1.771,
+   "h1_m": 71.8,
+   "g_aksen": 0.0443,
+   "z_N2maks_m": 71.8,
+   "N_maks_cph": 10.88,
+   "z_gradT_maks_m": 92.3,
+   "z_isoterm20_m": 131.5
+  },
+  "DJF": {
+   "kelompok": "DJF",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.784,
+   "c2_m_s": 1.518,
+   "c_dua_lapis_m_s": 1.619,
+   "h1_m": 60.8,
+   "g_aksen": 0.0437,
+   "z_N2maks_m": 60.8,
+   "N_maks_cph": 11.52,
+   "z_gradT_maks_m": 77.9,
+   "z_isoterm20_m": 130.8
+  },
+  "MAM": {
+   "kelompok": "MAM",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.788,
+   "c2_m_s": 1.528,
+   "c_dua_lapis_m_s": 1.952,
+   "h1_m": 85.1,
+   "g_aksen": 0.0456,
+   "z_N2maks_m": 85.1,
+   "N_maks_cph": 11.23,
+   "z_gradT_maks_m": 92.3,
+   "z_isoterm20_m": 132.3
+  },
+  "JJA": {
+   "kelompok": "JJA",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.769,
+   "c2_m_s": 1.516,
+   "c_dua_lapis_m_s": 1.929,
+   "h1_m": 85.1,
+   "g_aksen": 0.0445,
+   "z_N2maks_m": 85.1,
+   "N_maks_cph": 10.68,
+   "z_gradT_maks_m": 92.3,
+   "z_isoterm20_m": 131.8
+  },
+  "SON": {
+   "kelompok": "SON",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.768,
+   "c2_m_s": 1.516,
+   "c_dua_lapis_m_s": 1.78,
+   "h1_m": 71.8,
+   "g_aksen": 0.0448,
+   "z_N2maks_m": 71.8,
+   "N_maks_cph": 10.9,
+   "z_gradT_maks_m": 92.3,
+   "z_isoterm20_m": 131.3
+  },
+  "November": {
+   "kelompok": "November",
+   "sumber": "GLORYS12 bulanan 2011-2020, rata-rata kotak cekungan",
+   "H_m": 4833,
+   "c1_m_s": 2.778,
+   "c2_m_s": 1.518,
+   "c_dua_lapis_m_s": 1.797,
+   "h1_m": 71.8,
+   "g_aksen": 0.0456,
+   "z_N2maks_m": 71.8,
+   "N_maks_cph": 11.54,
+   "z_gradT_maks_m": 77.9,
+   "z_isoterm20_m": 130.0
+  }
+ },
+ "H4_termoklin": [
+  {
+   "bulan": 1,
+   "z_isoterm20_m": 133.0,
+   "z20_std_m": 12.1,
+   "z_gradT_maks_m": 77.9,
+   "mld_m": 13.8
+  },
+  {
+   "bulan": 2,
+   "z_isoterm20_m": 130.9,
+   "z20_std_m": 12.9,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 14.6
+  },
+  {
+   "bulan": 3,
+   "z_isoterm20_m": 129.9,
+   "z20_std_m": 11.2,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 13.9
+  },
+  {
+   "bulan": 4,
+   "z_isoterm20_m": 131.4,
+   "z20_std_m": 14.4,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 12.1
+  },
+  {
+   "bulan": 5,
+   "z_isoterm20_m": 130.5,
+   "z20_std_m": 11.4,
+   "z_gradT_maks_m": 109.7,
+   "mld_m": 11.7
+  },
+  {
+   "bulan": 6,
+   "z_isoterm20_m": 130.5,
+   "z20_std_m": 10.9,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 12.8
+  },
+  {
+   "bulan": 7,
+   "z_isoterm20_m": 132.7,
+   "z20_std_m": 9.4,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 14.3
+  },
+  {
+   "bulan": 8,
+   "z_isoterm20_m": 128.3,
+   "z20_std_m": 6.3,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 13.6
+  },
+  {
+   "bulan": 9,
+   "z_isoterm20_m": 129.4,
+   "z20_std_m": 8.7,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 12.7
+  },
+  {
+   "bulan": 10,
+   "z_isoterm20_m": 131.0,
+   "z20_std_m": 8.5,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 12.5
+  },
+  {
+   "bulan": 11,
+   "z_isoterm20_m": 129.2,
+   "z20_std_m": 8.1,
+   "z_gradT_maks_m": 77.9,
+   "mld_m": 12.0
+  },
+  {
+   "bulan": 12,
+   "z_isoterm20_m": 128.6,
+   "z20_std_m": 11.5,
+   "z_gradT_maks_m": 92.3,
+   "mld_m": 12.5
+  }
+ ],
+ "H1_argo": {
+  "n_profil": 63,
+  "c1_median": 2.871,
+  "c1_p10": 2.7352,
+  "c1_p90": 2.9584,
+  "per_musim": [
+   {
+    "musim": "DJF",
+    "n_profil": 18,
+    "c1_median": 2.8810000000000002,
+    "c1_p10": 2.7056,
+    "c1_p90": 2.9761,
+    "z20_median": 149.1
+   },
+   {
+    "musim": "JJA",
+    "n_profil": 14,
+    "c1_median": 2.873,
+    "c1_p10": 2.7421,
+    "c1_p90": 2.9367,
+    "z20_median": 155.2
+   },
+   {
+    "musim": "MAM",
+    "n_profil": 24,
+    "c1_median": 2.856,
+    "c1_p10": 2.7622,
+    "c1_p90": 2.9399,
+    "z20_median": 155.10000000000002
+   },
+   {
+    "musim": "SON",
+    "n_profil": 7,
+    "c1_median": 2.808,
+    "c1_p10": 2.7694,
+    "c1_p90": 2.9488,
+    "z20_median": 154.6
+   }
+  ]
+ },
+ "H3": {
+  "tenggara_arah_paket_SAR": {
+   "gamma_maks": 0.2934999999999999,
+   "jarak_km": 20.0,
+   "kedalaman_m": 839.0,
+   "s_M2": 0.05337201184499901,
+   "alpha_M2": 5.4991369044204585,
+   "s_K1": 0.027375151236919477,
+   "alpha_K1": 10.721401955367881,
+   "gamma_median_150_3000m": 0.02508333333333337,
+   "frac_superkritis_M2": 0.3
+  },
+  "selatan_menuju_cekungan": {
+   "gamma_maks": 0.21633333333333332,
+   "jarak_km": 29.0,
+   "kedalaman_m": 845.3333333333334,
+   "s_M2": 0.05360892325226032,
+   "alpha_M2": 4.03539784441039,
+   "s_K1": 0.027496409918452702,
+   "alpha_K1": 7.867693781658132,
+   "gamma_median_150_3000m": 0.045333333333333344,
+   "frac_superkritis_M2": 0.49019607843137253
+  },
+  "f_rad_s": 1.2330564160866253e-05,
+  "sumber_batimetri": "BATNASnimpaGEBCO_OSPANteq.tif"
+ },
+ "H4_wE": [
+  {
+   "bulan": 1,
+   "wE_m_hari": -0.1618,
+   "wE_m_bulan": -4.85,
+   "tau_N_m2": 0.0139,
+   "u10_m_s": -0.58,
+   "v10_m_s": -2.04
+  },
+  {
+   "bulan": 2,
+   "wE_m_hari": -0.4,
+   "wE_m_bulan": -12.0,
+   "tau_N_m2": 0.0187,
+   "u10_m_s": -1.14,
+   "v10_m_s": -2.35
+  },
+  {
+   "bulan": 3,
+   "wE_m_hari": -0.2902,
+   "wE_m_bulan": -8.71,
+   "tau_N_m2": 0.0104,
+   "u10_m_s": -1.02,
+   "v10_m_s": -1.58
+  },
+  {
+   "bulan": 4,
+   "wE_m_hari": -0.1966,
+   "wE_m_bulan": -5.9,
+   "tau_N_m2": 0.0055,
+   "u10_m_s": -0.96,
+   "v10_m_s": -0.51
+  },
+  {
+   "bulan": 5,
+   "wE_m_hari": 0.0343,
+   "wE_m_bulan": 1.03,
+   "tau_N_m2": 0.0036,
+   "u10_m_s": -0.48,
+   "v10_m_s": 0.57
+  },
+  {
+   "bulan": 6,
+   "wE_m_hari": 0.1207,
+   "wE_m_bulan": 3.62,
+   "tau_N_m2": 0.0068,
+   "u10_m_s": 0.14,
+   "v10_m_s": 1.4
+  },
+  {
+   "bulan": 7,
+   "wE_m_hari": 0.2565,
+   "wE_m_bulan": 7.69,
+   "tau_N_m2": 0.0129,
+   "u10_m_s": 0.31,
+   "v10_m_s": 1.98
+  },
+  {
+   "bulan": 8,
+   "wE_m_hari": 0.2462,
+   "wE_m_bulan": 7.39,
+   "tau_N_m2": 0.0141,
+   "u10_m_s": 0.25,
+   "v10_m_s": 2.19
+  },
+  {
+   "bulan": 9,
+   "wE_m_hari": 0.1511,
+   "wE_m_bulan": 4.53,
+   "tau_N_m2": 0.0078,
+   "u10_m_s": 0.34,
+   "v10_m_s": 1.43
+  },
+  {
+   "bulan": 10,
+   "wE_m_hari": 0.0551,
+   "wE_m_bulan": 1.65,
+   "tau_N_m2": 0.003,
+   "u10_m_s": 0.35,
+   "v10_m_s": 0.3
+  },
+  {
+   "bulan": 11,
+   "wE_m_hari": -0.0403,
+   "wE_m_bulan": -1.21,
+   "tau_N_m2": 0.0022,
+   "u10_m_s": -0.27,
+   "v10_m_s": -0.65
+  },
+  {
+   "bulan": 12,
+   "wE_m_hari": 0.0599,
+   "wE_m_bulan": 1.8,
+   "tau_N_m2": 0.0042,
+   "u10_m_s": -0.03,
+   "v10_m_s": -0.9
+  }
+ ],
+ "angin_kejadian": {
+  "2026-11-04": {
+   "sill_sibutu": {
+    "kecepatan_angin_m_s": {
+     "rata": 2.64204740524292,
+     "maks": 4.438403606414795
+    }
+   },
+   "anjungan_kaltara": {
+    "kecepatan_angin_m_s": {
+     "rata": 2.7687559127807617,
+     "maks": 6.200201988220215
+    }
+   },
+   "paket_SAR": {
+    "kecepatan_angin_m_s": {
+     "rata": 3.223327159881592,
+     "maks": 5.114245414733887
+    }
+   }
+  },
+  "2026-11-11": {
+   "sill_sibutu": {
+    "kecepatan_angin_m_s": {
+     "rata": 2.4823131561279297,
+     "maks": 5.439618110656738
+    }
+   },
+   "anjungan_kaltara": {
+    "kecepatan_angin_m_s": {
+     "rata": 3.5639219284057617,
+     "maks": 5.9609479904174805
+    }
+   },
+   "paket_SAR": {
+    "kecepatan_angin_m_s": {
+     "rata": 4.514150619506836,
+     "maks": 6.156061172485352
+    }
+   }
+  }
+ },
+ "arus_pasut_mayor_m_s": {
+  "anjungan_kaltara": {
+   "K1": 0.0032,
+   "M2": 0.0128,
+   "N2": 0.003,
+   "O1": 0.002,
+   "S2": 0.0091
+  },
+  "lereng_selatan_sibutu": {
+   "K1": 0.0121,
+   "M2": 0.0251,
+   "N2": 0.0043,
+   "O1": 0.0124,
+   "S2": 0.0183
+  },
+  "sill_sibutu": {
+   "K1": 0.2528,
+   "M2": 0.5392,
+   "N2": 0.0965,
+   "O1": 0.2555,
+   "S2": 0.3908
+  },
+  "tengah_laut_sulawesi": {
+   "K1": 0.0041,
+   "M2": 0.0062,
+   "N2": 0.0009,
+   "O1": 0.0031,
+   "S2": 0.0058
+  }
+ },
+ "waktu_tiba": {
+  "waktu_citra_utc": "2026-11-11 21:41:00",
+  "c_terukur_m_s": 2.05,
+  "jarak_sill_anjungan_km": 236.2,
+  "jarak_garis_lurus_km": 204.3,
+  "titik_belok_lintasan": [
+   119.6,
+   4.2
+  ],
+  "waktu_tempuh_sill_anjungan_jam": 32.0,
+  "garis": [
+   {
+    "garis": "A",
+    "jarak_dari_sill_km": 50.0,
+    "waktu_terbentuk_utc": "2026-11-11 14:54:00",
+    "u_sill_m_s": -0.11,
+    "v_sill_m_s": 0.255,
+    "kecepatan_sill_m_s": 0.277,
+    "arah_arus_sill_deg": 337,
+    "jam_setelah_arus_selatan_maks": 8.2
+   },
+   {
+    "garis": "B",
+    "jarak_dari_sill_km": 80.3,
+    "waktu_terbentuk_utc": "2026-11-11 10:48:00",
+    "u_sill_m_s": -0.202,
+    "v_sill_m_s": 0.604,
+    "kecepatan_sill_m_s": 0.636,
+    "arah_arus_sill_deg": 341,
+    "jam_setelah_arus_selatan_maks": 4.1
+   },
+   {
+    "garis": "C",
+    "jarak_dari_sill_km": 178.1,
+    "waktu_terbentuk_utc": "2026-11-10 21:33:00",
+    "u_sill_m_s": 0.129,
+    "v_sill_m_s": -0.231,
+    "kecepatan_sill_m_s": 0.264,
+    "arah_arus_sill_deg": 151,
+    "jam_setelah_arus_selatan_maks": 3.1
+   }
+  ],
+  "fase_rata_jam_setelah_arus_selatan_maks": 3.6,
+  "asumsi": "Paket menjalar dari sill ke anjungan dengan kecepatan terukur (SAR) lewat laut dalam (sill -> 119.6E 4.2N -> anjungan, kedalaman min ~200 m), karena garis lurus melintasi paparan dangkal P. Sibutu; sektor barat daya tidak teramati langsung pada citra 2026-11-11."
+ },
+ "H5": {
+  "c_m_s": 2.05,
+  "h1_m": 71.8,
+  "H_m": 4833,
+  "rumus": "u ≈ c·η/h1 (lapisan atas), u ≈ c·η/(H−h1) (lapisan bawah), model dua lapis",
+  "tabel": [
+   {
+    "amplitudo_m": 20,
+    "u_lapisan_atas_m_s": 0.57,
+    "u_lapisan_bawah_m_s": 0.009
+   },
+   {
+    "amplitudo_m": 40,
+    "u_lapisan_atas_m_s": 1.14,
+    "u_lapisan_bawah_m_s": 0.017
+   },
+   {
+    "amplitudo_m": 60,
+    "u_lapisan_atas_m_s": 1.71,
+    "u_lapisan_bawah_m_s": 0.026
+   },
+   {
+    "amplitudo_m": 80,
+    "u_lapisan_atas_m_s": 2.28,
+    "u_lapisan_bawah_m_s": 0.034
+   }
+  ]
+ },
+ "H2": {
+  "jarak_antarpaket_km": {
+   "median": 91.6,
+   "min": 89.7,
+   "maks": 102.5
+  },
+  "c_terukur_M2_m_s": {
+   "median": 2.05,
+   "min": 2.01,
+   "maks": 2.29
+  },
+  "c_terukur_K1_m_s": {
+   "median": 1.06
+  }
+ },
+ "dibuat": "2026-12-10 14:23"
+}
